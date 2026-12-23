@@ -4,7 +4,42 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Unity 题库">
 <title>Unity 面试题库 · lwy</title>
+<script>
+// Choose the installation metadata before Safari reads the page icons.
+const appIcons = {cube:"方块",plane:"纸飞机",moon:"月亮",sprout:"新芽"};
+const appDir = "/unity-quiz-app/";
+const photoKey = "lwy-quiz-photo";
+const iconKey = "lwy-quiz-icon";
+const appURL = new URL(location.href);
+let appIcon = appURL.searchParams.get("icon");
+let photo;
+try {
+  appIcon ||= localStorage.getItem(iconKey);
+  if (appIcon==="photo") photo=JSON.parse(localStorage.getItem(photoKey));
+} catch {}
+if (!Object.hasOwn(appIcons,appIcon) && !photo) appIcon="cube";
+const touchSrc = photo ? photo[180] : appDir+appIcon+"-180.png";
+if (location.protocol!=="file:") {
+  const touch=document.createElement("link");
+  touch.rel="apple-touch-icon";
+  touch.href=touchSrc;
+  const manifest=document.createElement("link");
+  manifest.rel="manifest";
+  manifest.href=appDir+appIcon+".webmanifest";
+  if (photo) {
+    const url=location.origin+"/unity-quiz.html";
+    const data={id:url,scope:url,start_url:url+"?icon=photo",display:"standalone",name:"Unity 面试题库",
+      short_name:"Unity 题库",lang:"zh-CN",theme_color:"#ffffff",background_color:"#ffffff",
+      icons:[192,512].map(n=>({src:photo[n],sizes:n+"x"+n,type:"image/png"}))};
+    manifest.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:"application/manifest+json"}));
+  }
+  document.head.append(touch,manifest);
+}
+</script>
 <style>
 * { box-sizing:border-box }
 :root {
@@ -196,6 +231,34 @@ details[open] summary { margin-bottom:12px; padding-bottom:12px; border-bottom:1
 details p { padding:4px 0; color:var(--text) }
 summary p { color:var(--ink); padding:9px 0 0 }
 #warning { color:var(--red); text-align:center; background:var(--pink); font-size:14px }
+.app-entry {
+  display:flex; align-items:center; gap:8px; padding:4px 14px 4px 7px; margin:14px auto -6px;
+  background:var(--surface); border-color:var(--edge); box-shadow:0 2px var(--line); font-size:14px
+}
+.app-entry img { border-radius:9px }
+.app-entry small { font-size:12px; color:var(--accent); border-left:1px solid var(--line); padding-left:9px }
+.app-entry svg { color:var(--muted) }
+#app-settings {
+  width:min(430px,100% - 28px); padding:20px; border-radius:24px; background:var(--surface);
+  color:var(--ink); border:1px solid var(--edge); box-shadow:0 18px 74px #15173133;
+  max-height:calc(100dvh - 40px - env(safe-area-inset-top) - env(safe-area-inset-bottom))
+}
+#app-settings::backdrop { background:#19193559; backdrop-filter:blur(4px) }
+#app-settings .link { padding:6px 10px; color:var(--accent) }
+#app-settings p { font-size:14px; color:var(--text); line-height:1.7 }
+#app-settings .icon-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:9px; margin:14px 0 }
+.icon-grid button { padding:0; font-size:13px; border:0; border-radius:12px; background:none }
+.icon-grid img,.icon-grid span { width:100%; aspect-ratio:1; border-radius:24%; display:grid; place-items:center; margin-bottom:6px }
+.icon-grid span { color:var(--violet); background:var(--lilac); border:1px dashed var(--violet) }
+.icon-grid [aria-pressed=true] img { outline:2px solid var(--active); outline-offset:2px }
+.icon-grid [aria-pressed=true] { color:var(--accent) }
+.app-help { border-radius:16px; background:var(--card); border:1px solid var(--line); padding:14px; margin:16px 0 12px }
+.app-help p { margin-top:6px }
+#app-settings small { display:block; font-size:13px }
+#app-settings .primary { margin-top:14px; width:100% }
+#app-state { color:var(--accent); font-weight:700 }
+#photo-error { color:var(--red) }
+html:has(dialog[open]) { overflow:hidden }
 @media(hover:hover) {
   button:not(:disabled):not(.link):not(.theme):not([aria-current]):hover { transform:translateY(-2px); border-color:var(--active) }
   .primary:not(:disabled):hover { background:#79ebd9 }
@@ -255,6 +318,9 @@ summary p { color:var(--ink); padding:9px 0 0 }
   .form .primary { min-height:48px }
 }
 @media(max-width:540px) {
+  .app-entry { margin:12px 0 -6px; gap:6px; font-size:13px; padding-right:8px }
+  .app-entry small { padding-left:6px }
+  .hero:has(.app-entry) .island { max-height:69%; bottom:30px; width:35% }
   .hero { text-align:left; padding:25px 0 39px 6px }
   h1 { margin:0; font-size:clamp(25px,7.2vw,31px) }
   .hero p { gap:7px; justify-content:flex-start; font-size:12px }
@@ -291,6 +357,10 @@ summary p { color:var(--ink); padding:9px 0 0 }
 @media(prefers-reduced-motion:reduce) {
   button,a { transition:none }
 }
+@media(display-mode:standalone) {
+  body { padding:calc(8px + env(safe-area-inset-top)) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left) }
+  header { top:calc(8px + env(safe-area-inset-top)) }
+}
 </style>
 </head>
 <body>
@@ -306,6 +376,22 @@ summary p { color:var(--ink); padding:9px 0 0 }
 <div id="warning" role="status"></div>
 <noscript>请在开启 JavaScript 的 Safari、Chrome 或 Edge 浏览器中打开本页进行练习。</noscript>
 <main tabindex="-1"></main>
+<dialog id="app-settings" aria-labelledby="app-title">
+  <div class="row"><h2 id="app-title">主屏幕图标</h2><button class="link" id="app-close">完成</button></div>
+  <div class="icon-grid" role="group" aria-label="选择主屏幕图标"></div>
+  <input type="file" accept="image/*" id="app-photo" hidden>
+  <small id="photo-error" role="alert"></small>
+  <small>照片会居中裁成方形，只保存在本机。请以系统添加时的预览为准，若未显示照片，可选内置图标。</small>
+  <div class="app-help">
+    <strong>添加到 iPhone 主屏幕</strong>
+    <p>在 Safari 中选好图标，点「分享」→「添加到主屏幕」，开启「作为网页 App 打开」，再点「添加」。</p>
+    <p>首次从主屏幕打开时请保持联网，等到显示「可离线」再断网。练习记录保存在当前浏览器或 App 中。</p>
+    <button class="primary" id="app-install" hidden>安装 Unity 题库</button>
+  </div>
+  <small>更换已安装的图标需在 Safari 中重新添加。移除原 App 可能丢失练习记录。</small>
+  <div class="row"><small id="app-state" role="status"></small><button class="link" id="app-update">检查更新</button></div>
+  <small id="app-info">联网时自动更新，下次打开生效。</small>
+</dialog>
 <template id="landscape">
 <div class="scenery" aria-hidden="true">
 <svg class="wave" viewBox="0 0 1440 40" preserveAspectRatio="none">
@@ -725,6 +811,7 @@ function home() {
   show("home",`
     <div class="hero"><h1>Unity 面试题库</h1>
       <p><span><b>${bank.length.toLocaleString("en-US")}</b> 道题</span><i></i><span><b>${modules.length}</b> 个模块</span><i></i><span><b>${types.length}</b> 种题型</span></p>
+      ${location.protocol==="file:"?"":'<button class="app-entry" id="app-open"><img width="28" height="28" alt="">安装与图标<small></small>'+icon('<path d="m9 6 6 6-6 6"/>',15)+'</button>'}
       ${document.querySelector("#landscape").innerHTML}
     </div>
     ${s ? `<div class="resume row">
@@ -756,6 +843,12 @@ function home() {
       </aside>
     </div>`);
   updateCount();
+  const entry=document.querySelector("#app-open");
+  if (entry) {
+    entry.querySelector("img").src=touchSrc;
+    entry.querySelector("small").textContent=document.querySelector("#app-state").textContent;
+    entry.onclick=()=>document.querySelector("#app-settings").showModal();
+  }
 }
 function updateCount() {
   const n = filtered(bank,config).length;
@@ -974,6 +1067,159 @@ document.addEventListener("click",event=>{
 });
 if (location.protocol==="file:") document.querySelector(".brand").href="https://www.lwyzyc.com/";
 home();
+</script>
+<script>
+if (location.protocol!=="file:") {
+  const dialog=document.querySelector("#app-settings");
+  const picker=dialog.querySelector("#app-photo");
+  const grid=dialog.querySelector(".icon-grid");
+  const error=dialog.querySelector("#photo-error");
+  const install=dialog.querySelector("#app-install");
+  const check=dialog.querySelector("#app-update");
+  const info=dialog.querySelector("#app-info");
+  function chooseIcon(id,images) {
+    try {
+      if (images) localStorage.setItem(photoKey,JSON.stringify(images));
+      else localStorage.removeItem(photoKey);
+      localStorage.setItem(iconKey,id);
+    } catch {
+      if (images) {
+        error.textContent="无法保存照片，请检查本机存储空间或选择内置图标。";
+        return;
+      }
+    }
+    // A distinct document URL lets Safari pick up the new touch icon on load.
+    appURL.searchParams.set("icon",id);
+    if (images) appURL.searchParams.set("photo",Date.now());
+    else appURL.searchParams.delete("photo");
+    appURL.hash="install";
+    location.replace(appURL);
+  }
+  for (const [id,name] of Object.entries({...appIcons,photo:"相册"})) {
+    const button=document.createElement("button");
+    button.setAttribute("aria-pressed",String(id===appIcon));
+    if (id==="photo" && !photo) {
+      button.innerHTML="<span>"+icon('<path d="M12 5v14M5 12h14"/>')+"</span>";
+    } else {
+      const img=new Image();
+      img.alt="";
+      img.src=id==="photo"?touchSrc:appDir+id+"-180.png";
+      button.append(img);
+    }
+    button.append(name);
+    button.onclick=()=>{
+      if (id==="photo") picker.click();
+      else if (id!==appIcon) chooseIcon(id);
+    };
+    grid.append(button);
+  }
+  picker.onchange=async()=>{
+    const file=picker.files[0];
+    if (!file) return;
+    picker.value="";
+    const img=new Image();
+    img.src=URL.createObjectURL(file);
+    try {
+      await img.decode();
+      const w=img.naturalWidth,h=img.naturalHeight,side=Math.min(w,h);
+      const canvas=document.createElement("canvas");
+      const ctx=canvas.getContext("2d");
+      const images={};
+      for (const size of [180,192,512]) {
+        canvas.width=canvas.height=size;
+        ctx.fillStyle="#fff";
+        ctx.fillRect(0,0,size,size);
+        ctx.drawImage(img,(w-side)/2,(h-side)/2,side,side,0,0,size,size);
+        images[size]=canvas.toDataURL("image/png");
+      }
+      chooseIcon("photo",images);
+    } catch {
+      error.textContent="无法读取这张图片，请尝试其他照片。";
+    } finally { URL.revokeObjectURL(img.src); }
+  };
+  dialog.querySelector("#app-close").onclick=()=>dialog.close();
+  if (appURL.hash==="#install") {
+    appURL.hash="";
+    history.replaceState(null,"",appURL);
+    dialog.showModal();
+  }
+  window.addEventListener("beforeinstallprompt",event=>{
+    event.preventDefault();
+    install.hidden=false;
+    install.onclick=()=>{
+      install.hidden=true;
+      event.prompt();
+    };
+  });
+  function statusLabel(text) {
+    document.querySelectorAll("#app-state,#app-open small").forEach(el=>el.textContent=text);
+  }
+  if (!("serviceWorker" in navigator) || !window.isSecureContext) {
+    statusLabel("仅在线");
+    info.textContent="离线刷题需要使用支持离线缓存的浏览器和 HTTPS。";
+    check.hidden=true;
+  } else {
+    const sw=navigator.serviceWorker;
+    let ready=!!sw.controller;
+    let updated=false;
+    let registration;
+    function showStatus() {
+      statusLabel(updated?"新版就绪":ready?(navigator.onLine?"可离线":"离线中"):"准备中");
+    }
+    function failed() {
+      if (!ready) statusLabel("未缓存");
+      info.textContent=ready?"暂时无法更新，仍可使用已下载的题库。":"离线准备失败，请联网后重试。";
+      check.disabled=false;
+    }
+    function watchInstall() {
+      const worker=registration.installing;
+      if (!worker) return;
+      info.textContent=ready?"正在下载新版题库…":"正在保存题库和图标…";
+      worker.addEventListener("statechange",()=>{
+        if (worker.state==="redundant") failed();
+      });
+    }
+    async function refresh(manual=false) {
+      if (updated || check.disabled) return;
+      check.disabled=true;
+      if (manual) info.textContent="正在检查更新…";
+      try {
+        if (!registration) {
+          registration=await sw.register("/unity-quiz-sw.js",{scope:"/unity-quiz.html",updateViaCache:"none"});
+          registration.addEventListener("updatefound",watchInstall);
+          watchInstall();
+        } else {
+          await registration.update();
+        }
+        if (manual && ready && !updated && !registration.installing) info.textContent="当前已是最新版本。";
+      } catch { failed(); }
+      finally { check.disabled=false; }
+    }
+    sw.addEventListener("controllerchange",()=>{
+      if (!sw.controller) return;
+      updated=ready;
+      ready=true;
+      showStatus();
+      info.textContent=updated?"新版已下载，下次打开自动使用。":"联网时自动更新，下次打开生效。";
+      if (updated) {
+        check.textContent="立即使用";
+        // Do not interrupt an answer, configured session, or installation.
+        if (page==="home" && !dialog.open && !configChanged) location.reload();
+      }
+    });
+    let configChanged=false;
+    main.addEventListener("change",()=>configChanged=true);
+    main.addEventListener("click",event=>{ if (event.target.closest(".counts")) configChanged=true; });
+    check.onclick=()=>updated?location.reload():refresh(true);
+    window.addEventListener("offline",showStatus);
+    window.addEventListener("online",()=>{ showStatus(); refresh(); });
+    document.addEventListener("visibilitychange",()=>{
+      if (!document.hidden && navigator.onLine) refresh();
+    });
+    showStatus();
+    refresh();
+  }
+}
 </script>
 </body>
 </html>

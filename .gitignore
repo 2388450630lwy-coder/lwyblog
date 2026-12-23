@@ -3,3 +3,5 @@ dist
 *.local
 *.tsbuildinfo
 .DS_Store
+/public/unity-quiz-app/
+/public/unity-quiz-sw.js
