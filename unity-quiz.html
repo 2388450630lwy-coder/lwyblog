@@ -3,143 +3,293 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f7f8f3">
+<meta name="theme-color" content="#ffffff">
 <title>Unity 面试题库 · lwy</title>
 <style>
 * { box-sizing:border-box }
 :root {
-  --paper:#f7f8f3; --card:#fff; --ink:#203934; --muted:#627670; --line:#dbe4dc;
-  --green:#116b52; --mint:#e5f5eb; --soft:#f2f6f2; --red:#b34430; --pink:#fff0e9; --gold:#f6b34b;
-  font:16px/1.6 "PingFang SC","Microsoft YaHei",system-ui,sans-serif; color:var(--ink); background:var(--paper)
+  --paper:#fff; --card:#fafafb; --surface:#fff; --soft:#f1f1f6; --ink:#2a2a35; --text:#4a4a58; --muted:#6d6d80;
+  --line:#e4e4ed; --edge:#d4d4dc; --ledge:#c8c8d0; --chrome:linear-gradient(135deg,#fafafb,#f4f4f7);
+  --accent:#107c74; --mint:#e3f8f4; --active:#19b5a7; --violet:#68689e; --lilac:#efeffa;
+  --red:#ad4652; --pink:#fff0f1; --sun:#ffda8c38; --dots:#82879b15; --shadow:0 7px 24px -12px #51547333;
+  --heading:linear-gradient(135deg,#7588b4,#8585bd 42%,#5a5a88 85%);
+  font:16px/1.6 Nunito,"Noto Sans SC","Zen Maru Gothic","HarmonyOS Sans SC",MiSans,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink); background:var(--paper); scroll-padding-top:95px; overflow-x:clip
 }
 .dark {
-  color-scheme:dark; --paper:#16231f; --card:#20312d; --ink:#edf8ef; --muted:#acbfb8; --line:#394e45;
-  --green:#8de1b7; --mint:#24493c; --soft:#283c35; --red:#ffac94; --pink:#482d28
+  color-scheme:dark; --paper:#1b1b1d; --card:#2a2a30; --surface:#222228; --soft:#35353f;
+  --ink:#e4e4ea; --text:#d4d4db; --muted:#aaaaba; --line:#3a3a48; --edge:#474755; --ledge:#17171e;
+  --chrome:linear-gradient(135deg,#2e2e36,#25252e); --shadow:0 7px 24px -12px #0008;
+  --accent:#79dfd0; --mint:#213f40; --active:#68c8b8; --violet:#c2c3ef; --lilac:#3a394f;
+  --red:#ffabb1; --pink:#492c37; --sun:#acb8ec20; --dots:#c4cee419;
+  --heading:linear-gradient(135deg,#e6e6ff,#c2c2e3 42%,#a8b6da 85%)
 }
-body { margin:0; min-height:100vh; background-image:radial-gradient(var(--line) .75px,transparent .9px); background-size:20px 20px }
+body {
+  margin:0; min-height:100vh; padding-top:12px;
+  background:radial-gradient(ellipse 410px 240px at calc(50% + 260px) 125px,var(--sun),transparent),
+    radial-gradient(var(--dots) .7px,transparent .9px) 0 0/22px 22px;
+  overflow-x:clip
+}
 button,input,textarea,select { font:inherit; color:inherit; min-width:0 }
 button,a,select,label { -webkit-tap-highlight-color:transparent; touch-action:manipulation; cursor:pointer }
-button,a { transition:background .16s,transform .16s; font-weight:650 }
-button { border:0; border-radius:12px; background:var(--soft); min-height:44px; padding:9px 16px }
+button,a { transition:background .16s,transform .16s,border-color .16s,box-shadow .16s; font-weight:700 }
+button {
+  border:1px solid var(--line); border-radius:24px; background:var(--soft);
+  color:var(--text); min-height:44px; padding:8px 17px; font-size:15px
+}
 button:not(:disabled):active { transform:translateY(2px) }
-:focus-visible:not(main) { outline:3px solid #d79522; outline-offset:3px }
-:disabled { cursor:default; opacity:.48 }
+:focus-visible:not(main) { outline:3px solid var(--active); outline-offset:3px }
+:disabled { cursor:default; opacity:.55 }
 a { color:inherit; text-decoration:none }
 h1,h2,h3,p { margin:0; overflow-wrap:anywhere }
-h1 { font-size:clamp(30px,4vw,46px); line-height:1.25; letter-spacing:-.04em }
-h2 { font-size:21px; line-height:1.45 }
-h3 { font-size:17px }
-small,.muted { font-size:14px; color:var(--muted); font-weight:450 }
+h1,.section {
+  width:fit-content; background:var(--heading); background-clip:text; -webkit-background-clip:text;
+  color:transparent; font-weight:900; line-height:1.3
+}
+h1 { font-size:clamp(30px,4vw,40px); margin:auto }
+.section { font-size:27px }
+h2,h3 { font-size:19px; line-height:1.45 }
+small,.muted { font-size:14px; color:var(--muted); font-weight:500 }
 strong,b { font-weight:750 }
 svg { flex:none; vertical-align:middle }
-header { background:var(--card); border-bottom:1px solid var(--line) }
-.wrap,main { width:min(100% - 40px,970px); margin:auto }
 .row,.wrap,nav,.actions,.brand,.checks,.counts,.stat,.key { display:flex; align-items:center; gap:12px }
-.row,.wrap,.actions,.stat { justify-content:space-between }
-.wrap { min-height:72px }
-nav { gap:6px }
-nav button,.link { background:transparent; color:var(--muted); font-size:15px }
-nav button[aria-current],.selected,.link:hover,nav button:hover { background:var(--mint); color:var(--green) }
-.brand { font-size:15px; gap:9px }
-.brand b { font:800 23px/1 system-ui; letter-spacing:-1px }
-.brand span { padding-left:14px; margin-left:6px; border-left:1px solid var(--line); font-weight:500; color:var(--muted) }
-main { padding:32px 0 56px; outline:0 }
-.hero { position:relative; padding:30px 0 36px 8px; margin-bottom:12px }
-.hero p { margin-top:12px; color:var(--muted); font-size:15px }
-.hero b { color:var(--green); font:750 18px system-ui }
-.hero svg { position:absolute; right:0; top:-27px; height:calc(100% + 42px); max-width:44% }
-.columns { display:grid; grid-template-columns:1.55fr 1fr; gap:22px; align-items:start }
+.row,.actions,.stat { justify-content:space-between }
+header { position:sticky; top:12px; z-index:5; padding:0 14px }
+.wrap {
+  max-width:960px; height:64px; margin:auto; padding:0 20px;
+  background:var(--chrome); border:2px solid var(--edge); border-radius:20px; box-shadow:var(--shadow)
+}
+.brand { gap:10px; margin-right:auto }
+.brand b { font-size:20px; font-weight:800 }
+.brand span { padding-left:14px; border-left:1px solid var(--edge); font-size:14px; font-weight:500; color:var(--muted) }
+nav { gap:3px }
+nav button,.link { background:transparent; color:var(--text); border-color:transparent; font-size:14px }
+nav button { min-height:40px; padding:6px 19px; border-width:2px }
+nav button[aria-current] { background:var(--chrome); border-color:var(--edge); box-shadow:0 4px var(--ledge); color:var(--ink); transform:translateY(-2px) }
+.dark nav button[aria-current] { background:#41414e }
+.theme {
+  display:flex; align-items:center; justify-content:center; padding:0; width:52px;
+  height:44px; border:0; background:transparent; position:relative
+}
+.theme::before { content:""; width:100%; height:26px; border-radius:20px; background:#b0b0bc; box-shadow:inset 0 2px 4px #30304622 }
+.theme::after {
+  content:"☀️"; position:absolute; right:5px; font-size:13px; line-height:20px; width:20px; height:20px;
+  border-radius:50%; box-shadow:-22px 0 0 0 #fafafb,-22px 1px 3px 0 #29293860
+}
+.dark .theme::before { background:#56566b }
+.dark .theme::after { content:"🌙"; left:5px; box-shadow:22px 0 0 0 #eeeef4,22px 1px 3px 0 #12122270 }
+main { width:min(100% - 40px,920px); padding:36px 0 56px; margin:auto; outline:0 }
+.hero { position:relative; text-align:center; padding:42px 0 52px; margin:-36px 0 24px; isolation:isolate }
+.hero p { display:flex; gap:15px; align-items:center; justify-content:center; margin-top:10px; font-size:14px; color:var(--muted) }
+.hero b { color:var(--text); font-size:16px; font-variant-numeric:tabular-nums }
+.hero p i { width:4px; height:4px; border-radius:50%; background:var(--active); opacity:.65 }
+.scenery { position:absolute; inset:0; z-index:-1; pointer-events:none }
+.island { position:absolute; right:0; bottom:15px; width:29%; max-height:92% }
+.flight { position:absolute; left:0; top:15%; width:25%; color:#8e9dca }
+.wave { position:absolute; width:100vw; height:32px; bottom:0; left:50%; transform:translateX(-50%); color:#19c8b9 }
+.dark .island { filter:saturate(.8) brightness(.88) }
+.dark .flight { color:#9798cb }
+.columns { display:grid; grid-template-columns:1.5fr 1fr; gap:20px; align-items:stretch }
 .stack { display:grid; gap:18px; min-width:0 }
-.panel { padding:26px; border:1px solid var(--line); border-radius:22px; background:var(--card); box-shadow:0 4px 0 #233a3110; min-width:0 }
-.form { display:grid; gap:24px; padding:30px }
-.form h2:before,.section:before { display:inline-block; content:""; background:var(--gold); width:5px; height:18px; margin-right:10px; border-radius:4px; vertical-align:-1px }
-.filters { display:grid; grid-template-columns:1fr 1fr; gap:16px }
-label,.legend { font-size:15px; font-weight:650; display:block }
-select,input[type=search],input[type=text],textarea { width:100%; border:1px solid var(--line); border-radius:12px; padding:12px; background:var(--card); font-size:16px; font-weight:450 }
-select { margin-top:8px; height:50px; text-overflow:ellipsis }
-.counts { margin-top:9px; gap:8px }
-.counts button { flex:1; padding-inline:0; border:1px solid var(--line); background:var(--card) }
-.counts .selected,.option.selected { border-color:var(--green); background:var(--mint); color:var(--green); box-shadow:inset 0 0 0 1px var(--green) }
-.checks { gap:24px; flex-wrap:wrap }
-.checks label { display:flex; gap:8px; align-items:center; font-weight:500 }
-input[type=checkbox] { width:18px; height:18px; margin:0; accent-color:var(--green) }
-.primary { background:#116b52; color:white; padding:13px 24px; box-shadow:0 3px 0 #084535 }
-.primary:hover { background:#0c5b46 }
-.primary svg { margin-left:10px }
-.form .primary { font-size:18px; min-height:55px; width:100% }
-.note { text-align:center; margin-top:12px; font-size:13px; color:var(--muted) }
-.stat { margin:17px 0; gap:0; text-align:center }
-.stat div { flex:1; border-right:1px solid var(--line) }
+.panel {
+  padding:24px; border:1px solid var(--line); border-radius:20px; min-width:0;
+  background:linear-gradient(135deg,var(--card),color-mix(in srgb,var(--card),var(--soft) 42%));
+  background-color:var(--card); box-shadow:var(--shadow)
+}
+.form { display:grid; gap:21px; padding:26px 28px }
+.panel-heading { display:flex; align-items:center; gap:9px; font-weight:800 }
+.panel-heading svg,.resume svg { color:var(--violet) }
+.filters { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px }
+label,.legend { display:block; font-size:14px; font-weight:700; color:var(--text); min-width:0 }
+select,input[type=search],input[type=text],textarea {
+  width:100%; border:1.5px solid var(--edge); border-radius:15px; padding:12px 14px; background:var(--surface);
+  font-size:16px; font-weight:500; box-shadow:0 2px var(--line); color:var(--ink)
+}
+select {
+  appearance:none; margin-top:8px; height:48px; text-overflow:ellipsis; padding:0 32px 0 14px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%238686a0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 12px center
+}
+textarea { resize:vertical; min-height:112px }
+.counts { margin-top:9px; gap:9px }
+.counts button { flex:1; padding-inline:0; border:1.5px solid var(--edge); background:var(--surface); box-shadow:0 2px var(--line) }
+.counts .selected,.option.selected { border-color:var(--active); background:var(--mint); color:var(--accent); box-shadow:0 2px var(--active) }
+.checks { gap:26px; flex-wrap:wrap }
+.checks label { display:flex; gap:9px; align-items:center; font-weight:600; min-height:32px }
+input[type=checkbox] {
+  appearance:none; width:20px; height:20px; margin:0; border:1.5px solid var(--edge); border-radius:6px;
+  background:var(--surface); cursor:pointer; display:grid; place-content:center
+}
+input[type=checkbox]:checked { background:#159e92; border-color:#159e92 }
+input[type=checkbox]:checked::before { content:""; width:9px; height:5px; border:solid white; border-width:0 0 2px 2px; transform:translateY(-1px) rotate(-45deg) }
+.primary {
+  background:#62dfcd; color:#154640; border:2px solid #44ccb9; padding:10px 23px; border-radius:32px;
+  box-shadow:0 4px #2eac9f,inset 0 2px #ffffff40; font-size:16px; font-weight:800
+}
+.dark .primary { background:#79d8ca; border-color:#61c8b8; box-shadow:0 4px #3a8e83 }
+.primary:not(:disabled):active { box-shadow:0 2px #2eac9f }
+.primary svg { margin-left:8px }
+.form .primary { font-size:17px; min-height:50px; width:100% }
+.note { text-align:center; margin-top:14px; font-size:13px; color:var(--muted) }
+.stat { margin:18px 0; gap:0; text-align:center }
+.stat div { flex:1; border-right:1px dashed var(--edge) }
 .stat div:last-child { border:none }
-.stat b { display:block; font:750 26px/1.4 system-ui; font-variant-numeric:tabular-nums }
+.stat b { display:block; font-size:25px; line-height:1.4; font-variant-numeric:tabular-nums }
 .stat small { font-size:13px }
-progress { display:block; appearance:none; border:0; width:100%; height:8px; border-radius:8px; overflow:hidden; background:var(--soft); accent-color:var(--green) }
-progress::-webkit-progress-bar { background:var(--soft) }
-progress::-webkit-progress-value { background:var(--green); border-radius:6px }
+progress { display:block; appearance:none; border:0; width:100%; height:8px; border-radius:8px; overflow:hidden; background:var(--line); accent-color:var(--active) }
+progress::-webkit-progress-bar { background:var(--line) }
+progress::-webkit-progress-value { background:linear-gradient(90deg,#19b5aa,#7ad6ac); border-radius:8px }
 .types { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:15px }
-.types button { display:grid; justify-items:center; gap:5px; font-size:14px; color:var(--green); padding:12px 0; font-weight:600 }
-.types button:hover,.option:not(:disabled):hover { background:var(--mint) }
-.link { padding:4px 8px; min-height:34px; color:var(--green); font-size:14px }
-.resume { background:var(--mint); border-radius:15px; margin:0 0 20px; padding:14px 20px }
+.types button {
+  display:grid; justify-items:center; gap:6px; font-size:14px; padding:12px 0;
+  border-radius:15px; background:var(--surface); box-shadow:0 2px var(--line); font-weight:600
+}
+.types svg { color:var(--violet) }
+.types button:is(:first-child,:last-child) svg { color:var(--accent) }
+.types button:is(:nth-child(3),:nth-child(4)) svg { color:#cd8b42 }
+.link { padding:4px 6px; min-height:34px; color:var(--violet); font-weight:600 }
+.resume { background:var(--lilac); border-radius:18px; margin:0 0 20px; padding:13px 20px; color:var(--violet); gap:18px }
+.resume progress { flex:1; min-width:20px; max-width:240px; background:var(--surface) }
+.resume progress::-webkit-progress-bar { background:var(--surface) }
+.resume button { background:var(--surface); border-color:var(--edge); color:var(--violet); min-height:38px; padding:6px 17px; box-shadow:0 2px var(--edge) }
+.resume small { margin-left:12px }
+.resume svg { margin-right:9px }
 .center { width:min(100%,760px); margin:auto }
-.tag { display:inline-block; border-radius:7px; padding:3px 9px; font-size:13px; font-weight:650; color:var(--green); background:var(--mint); margin-right:8px }
-.question { margin:20px 0 24px; font-size:clamp(19px,3vw,23px); line-height:1.6 }
-.option { display:flex; align-items:center; gap:12px; text-align:left; padding:13px 16px; color:inherit; background:var(--card); border:1px solid var(--line); font-weight:500; overflow-wrap:anywhere }
-.key { border-radius:8px; background:var(--soft); width:30px; height:30px; justify-content:center; font:700 15px system-ui; flex:none }
-.selected .key { background:var(--green); color:var(--card) }
-.choices { display:grid; gap:12px }
+.tag { display:inline-block; border-radius:20px; padding:3px 12px; font-size:13px; font-weight:700; color:var(--accent); background:var(--mint); margin-right:10px }
+.question { margin:18px 0 24px; font-size:clamp(19px,3vw,22px); line-height:1.6 }
+.option {
+  display:flex; align-items:center; gap:12px; text-align:left; padding:13px 16px; color:inherit; font-size:16px;
+  background:var(--surface); border:1.5px solid var(--line); border-radius:16px; font-weight:500; overflow-wrap:anywhere
+}
+.key { border-radius:50%; background:var(--soft); width:32px; height:32px; justify-content:center; font-size:15px; flex:none }
+.selected .key { background:var(--accent); color:var(--surface) }
+.choices { display:grid; gap:12px; grid-template-columns:minmax(0,1fr) }
 .choices .option:disabled { opacity:1 }
 .sort { flex:1; min-width:0 }
-.sort button { padding:6px 12px; font-size:18px; min-height:40px }
-.sort span { flex:1 }
-.good,.bad,.explain { border-radius:13px; padding:16px; overflow-wrap:anywhere }
-.good { background:var(--mint); color:var(--green); border-color:var(--green) }
+.sort button { padding:5px 11px; font-size:18px; min-height:40px; border-radius:12px; flex:none }
+.sort span { flex:1; min-width:0 }
+.good,.bad,.explain { border-radius:16px; padding:16px 18px; overflow-wrap:anywhere }
+.good { background:var(--mint); color:var(--accent); border-color:var(--active) }
 .bad { background:var(--pink); color:var(--red); border-color:var(--red) }
-.explain { background:var(--soft) }
-.explain p,.good p,.bad p { margin-top:6px; font-size:15px; white-space:pre-line }
+.explain { margin:14px 0 10px; background:var(--soft) }
+.explain p,.good p,.bad p { margin-top:6px; font-size:15px; white-space:pre-line; color:var(--text) }
 .actions { flex-wrap:wrap; margin:2px 0 }
 .actions .primary { flex:1 }
+.result .stat b { color:var(--violet) }
+.result .stat div:first-child b { color:var(--accent) }
+.modules { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:36px; row-gap:24px }
+.modules h3 { grid-column:1/-1 }
+.modules progress { margin-top:8px }
+.modules small { white-space:nowrap }
+.quiz .row b { text-align:center; font-size:15px }
+.quiz>.row { display:grid; grid-template-columns:1fr auto 1fr; gap:4px }
+.quiz>.row button:first-child { justify-self:start }
+.quiz>.row button:last-child { justify-self:end }
+.quiz>[role=status] { scroll-margin-bottom:88px }
 details { overflow-wrap:anywhere }
-summary { cursor:pointer; font-weight:600 }
-details.panel { padding:19px 22px; border-radius:16px }
-details[open] summary { margin-bottom:14px }
-details p { padding:4px 0 }
+summary { cursor:pointer; font-weight:650; list-style:none; padding-right:28px; position:relative }
+summary::-webkit-details-marker { display:none }
+summary::after { content:""; position:absolute; right:4px; top:8px; width:9px; height:9px; border:solid var(--muted); border-width:0 2px 2px 0; transform:rotate(45deg) }
+details[open] summary::after { transform:rotate(225deg); top:12px }
+details.panel { padding:18px 22px; border-radius:18px }
+details[open] summary { margin-bottom:12px; padding-bottom:12px; border-bottom:1px dashed var(--edge) }
+details p { padding:4px 0; color:var(--text) }
+summary p { color:var(--ink); padding:9px 0 0 }
 #warning { color:var(--red); text-align:center; background:var(--pink); font-size:14px }
-@media(max-width:760px) {
-  .wrap,main { width:calc(100% - 28px) }
-  .wrap { min-height:60px; gap:4px }
+@media(hover:hover) {
+  button:not(:disabled):not(.link):not(.theme):not([aria-current]):hover { transform:translateY(-2px); border-color:var(--active) }
+  .primary:not(:disabled):hover { background:#79ebd9 }
+  .link:hover,nav button:not([aria-current]):hover { color:var(--accent); background:var(--mint) }
+  .types button:hover { box-shadow:0 5px 14px #18aa981a }
+  summary:hover p,.brand:hover { color:var(--accent) }
+}
+@media(min-width:769px) and (max-height:820px) {
+  .hero { padding:26px 0 36px; margin-bottom:16px }
+  .island { bottom:8px }
+  .resume { padding-block:9px; margin-bottom:15px }
+  .columns .panel { padding:17px 22px }
+  .form { gap:15px }
+  .columns .stat { margin:12px 0 }
+  .types { margin-top:10px }
+  .types button { padding-block:8px }
+  .columns .note { margin-top:11px }
+  .columns .stack { gap:14px }
+}
+@media(max-width:768px) {
+  body { padding-top:8px }
+  header { top:8px; padding:0 10px }
+  .wrap { height:56px; gap:5px; padding:0 12px; border-radius:18px }
   .brand span { display:none }
-  nav { gap:0 }
-  nav button { font-size:14px; padding:7px 10px; min-height:40px }
-  main { padding:19px 0 36px }
-  .hero { padding:18px 0 21px 3px }
-  .hero svg { right:-6px; max-width:32%; height:100%; top:0 }
-  .hero p { font-size:13px; margin-top:8px }
+  nav { gap:1px }
+  nav button { font-size:14px; padding:6px 10px; min-height:36px }
+  main { padding:24px 0 40px; width:calc(100% - 28px); max-width:580px }
+  .hero { padding:30px 0 41px; margin:-24px 0 16px }
+  .hero p { font-size:13px; gap:10px; margin-top:7px }
   .hero b { font-size:15px }
-  .columns { grid-template-columns:1fr; gap:18px }
+  .island { width:22%; right:-2%; bottom:19px }
+  .flight { left:-2%; width:20% }
+  .columns { grid-template-columns:1fr; gap:16px }
+  .stack { gap:15px }
+  .modules { grid-template-columns:1fr }
   .panel { padding:20px; border-radius:18px }
-  .form { gap:20px }
-  .filters { gap:10px; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr) }
-  select { padding:8px; height:46px }
-  .checks { gap:17px }
+  .form { gap:18px }
+  .filters { gap:10px; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) }
+  select { padding:0 26px 0 10px; height:46px; background-position:right 8px center }
+  .checks { gap:22px }
+  .counts { gap:7px }
   .actions { gap:8px }
   .quiz { padding-bottom:calc(70px + env(safe-area-inset-bottom)) }
-  .quiz .actions { position:fixed; bottom:0; left:0; right:0; z-index:1; margin:0; background:var(--card); border-top:1px solid var(--line); padding:12px 14px calc(14px + env(safe-area-inset-bottom)) }
+  .quiz .actions { position:fixed; bottom:0; left:0; right:0; z-index:4; margin:0; background:var(--card); border-top:1px solid var(--line); padding:12px 14px calc(16px + env(safe-area-inset-bottom)) }
   .quiz [role=status] { scroll-margin-bottom:calc(90px + env(safe-area-inset-bottom)) }
   .actions button { padding-inline:12px }
-  .option { padding:12px; gap:9px }
+  .option { padding:11px; gap:9px }
   .sort button { padding:4px 10px }
   .row { gap:7px }
-  .resume { padding:12px }
+  .resume { padding:10px 14px; margin-bottom:15px; font-size:14px }
+  .resume small { margin-left:7px; font-size:13px }
+  .resume button { font-size:14px; padding:6px 12px }
+  .resume progress { display:none }
   .question { margin:14px 0 18px }
+  .stat b { font-size:22px }
+  .section { font-size:23px }
+  .form .primary { min-height:48px }
 }
-@media(max-width:370px) {
-  .hero svg { display:none }
-  .panel { padding:16px }
-  nav button { padding:6px }
+@media(max-width:540px) {
+  .hero { text-align:left; padding:25px 0 39px 6px }
+  h1 { margin:0; font-size:clamp(25px,7.2vw,31px) }
+  .hero p { gap:7px; justify-content:flex-start; font-size:12px }
+  .hero b { font-size:14px }
+  .flight { display:none }
+  .island { width:39%; right:-3%; bottom:16px }
+  .wave { height:22px }
+  .quiz>.row button { font-size:13px; padding-inline:2px }
+  .quiz>.row b { font-size:14px }
+  .sort { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:5px 9px }
+  .sort span { grid-row:1/3 }
+  .sort button { width:40px; line-height:1 }
+  .types button { padding:10px 0 }
+}
+@media(max-width:390px) {
+  nav button { padding-inline:7px }
+  .wrap { padding:0 9px; gap:2px }
   .brand { gap:3px }
+  .panel { padding:16px }
+  .resume svg { display:none }
   .actions button { font-size:14px }
+  .counts { gap:5px }
+  .stat b { font-size:20px }
+}
+@media(max-width:350px) {
+  nav button { padding-inline:5px; font-size:13px }
   .filters { grid-template-columns:1fr }
+  .hero p { gap:5px }
+  .island { width:33% }
+  .hero { padding-left:1px }
+  .resume { padding-inline:10px }
+  .checks { gap:12px }
+}
+@media(prefers-reduced-motion:reduce) {
+  button,a { transition:none }
 }
 </style>
 </head>
@@ -147,17 +297,32 @@ details p { padding:4px 0 }
 <header>
   <div class="wrap">
     <a class="brand" href="/#/" aria-label="返回 lwy 博客">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
       <b>lwy</b><span>返回博客</span>
     </a>
     <nav aria-label="题库导航"></nav>
+    <button class="theme" role="switch" aria-label="深色模式" aria-checked="false"></button>
   </div>
 </header>
 <div id="warning" role="status"></div>
 <noscript>请在开启 JavaScript 的 Safari、Chrome 或 Edge 浏览器中打开本页进行练习。</noscript>
 <main tabindex="-1"></main>
-<template id="island">
-<svg viewBox="0 0 380 192" aria-hidden="true" fill="none" stroke-linejoin="round">
+<template id="landscape">
+<div class="scenery" aria-hidden="true">
+<svg class="wave" viewBox="0 0 1440 40" preserveAspectRatio="none">
+  <path d="M0 18Q90 1 180 18T360 18T540 18T720 18T900 18T1080 18T1260 18T1440 18V39H0Z" fill="currentColor" opacity=".09"/>
+  <path d="M0 24Q120 8 240 24T480 24T720 24T960 24T1200 24T1440 24V40H0Z" fill="#86d67a" opacity=".08"/>
+</svg>
+<svg class="flight" viewBox="0 0 240 110" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M4 79C42 65 77 113 99 77C115 48 76 45 75 63S122 90 169 40" stroke="currentColor" stroke-dasharray="4 6" stroke-width="1.8"/>
+  <g stroke="currentColor" stroke-width="2">
+    <path d="m150 28 64-20-26 51-13-19Z" fill="#eef0ff"/>
+    <path d="m214 8-39 32-4 14 11-5" fill="#b7c5ed"/>
+  </g>
+  <path d="M23 36a10 10 0 0 1 12-10 16 16 0 0 1 31 1 10 10 0 1 1 2 19H33a10 10 0 0 1-10-10" fill="currentColor" opacity=".16"/>
+  <circle cx="142" cy="91" r="3" fill="#19c8b9" opacity=".6"/>
+  <path d="m109 8 2 7 7 2-7 2-2 7-2-7-7-2 7-2z" fill="#f4bd5f"/>
+</svg>
+<svg class="island" viewBox="30 0 330 192" fill="none" stroke-linejoin="round">
   <defs>
     <g id="tree" stroke="#284e42" stroke-width="2.4">
       <path d="M-3 0v-18h6V0l-3 2z" fill="#c4884d"/>
@@ -196,6 +361,7 @@ details p { padding:4px 0 }
   <use href="#spark" transform="translate(332 105) scale(.8)"/>
   <use href="#spark" transform="translate(52 136) scale(.7)"/>
 </svg>
+</div>
 </template>
 <script id="quiz-engine">
 "use strict";
@@ -339,6 +505,50 @@ SerializedObject|通过统一包装访问目标的[序列化/serialized]属性|�
 SerializeField|让符合条件的[私有/private/非公开]字段参与 Unity 序列化|它是否同时改变 C# 访问权限|[不会/不改变/否/没有]，字段仍保留原访问修饰符|给任何静态字段加上它就能自动保存
 IL2CPP|将托管程序集的 IL 转换为 [C++/CPP] 再做本机编译|为什么运行时动态生成代码可能不可用|采用 [AOT/提前编译/预编译/静态编译] 模式，不能依赖运行时 JIT 生成机器码|它要求在玩家运行时使用 JIT 编译所有方法
 link.xml|声明需要保留的类型或成员以避免代码[裁剪/剥离/裁切/移除]|哪类间接使用的代码最容易被静态分析遗漏|通过[反射/Reflection/字符串]动态查找且没有直接引用的代码可能被遗漏|它主要用于控制纹理压缩质量
+#输入系统
+InputAction/输入动作|把跳跃等游戏意图与具体的[按键/设备/控件/输入来源]解耦|脚本单独创建了跳跃动作并注册回调，按键仍无响应，首先要确认什么|检查动作是否已[启用/Enable/开启]，仅注册回调不会让独立动作开始监听|给动作订阅回调就一定会自动启用它
+InputActionMap/ActionMap/动作映射/动作表|按游戏情境[分组/组织/批量管理]一组输入动作|打开背包后按确认键仍会攻击，怎样隔离两套操作|进入背包时[禁用/关闭/停用/Disable]战斗动作组并启用界面动作组，退出时恢复|同一个输入资源里只能定义一个动作组
+InputBinding/输入绑定/Binding|将动作与设备上的具体[控件路径/按键/控件/控制路径]关联|想让空格和手柄南键都触发跳跃，如何配置|为同一跳跃动作配置[两个绑定/两条绑定/多个绑定/多条绑定/分别绑定/两个按键]，分别指定键盘和手柄路径|一个动作只能关联一个物理按键
+2D Vector Composite/2DVector/Vector2Composite/二维向量组合绑定|把上下左右四个按键合成为一个[二维向量/Vector2/二维方向]|W 和 D 同时按下时，怎样避免斜向移动比正向快|选用 [DigitalNormalized/归一化/标准化] 模式，让对角输入的向量长度保持为一|四个方向键必须分别创建四个独立移动动作
+HoldInteraction/Hold/长按交互|识别按键持续达到指定[时长/时间/持续时间]的长按操作|蓄力要求按住一秒，未满一秒就松开，哪个阶段可用于清空进度|单独使用该交互时，提前松开会进入 [canceled/cancelled/取消] 阶段，清除进度即可|刚超过按压阈值就一定完成长按
+TapInteraction/Tap/轻触交互/短按交互|识别在时限内按下并[松开/释放/抬起]的短按操作|为什么一直按住按钮不能触发一次有效轻触|超过允许的[时限/时间/时长/duration]还没松开就会取消这次轻触|无论按住多久，松手都能触发有效轻触
+StickDeadzoneProcessor/StickDeadzone/摇杆死区处理器|过滤摇杆回中时的微小[漂移/抖动/噪声/偏移]|手松开后角色仍缓慢移动，怎样调整死区又保留小幅操作|观察回中噪声幅度，把[下限/min/最小值/内死区]设在噪声之上，再验证小幅推动仍能响应|死区下限越大越能保留细微移动
+PlayerInput|为单个本地玩家管理输入动作与[设备配对/配对设备/设备关联/设备分配]|双人同屏时，两名玩家都响应同一个手柄，应该检查什么|检查各玩家实际[配对/绑定/分配/关联]的设备，以及代码是否读取对应玩家自己的动作副本|所有本地玩家都必须共用一份动作运行状态
+InputAction.ReadValue/ReadValue/ReadValue<T>|在轮询时读取输入动作的[当前值/当前输入/当前状态/实时值]|移动动作输出二维向量时用什么类型读取|使用 ReadValue<[Vector2/二维向量]>()，读取类型应与动作输出相符|它只能返回布尔值
+PerformInteractiveRebinding/交互式重绑定/交互式改键|在改键界面监听玩家操作并生成[绑定覆盖/按键覆盖/新绑定/新按键/重映射]|重启游戏后如何恢复用户修改的按键|用 SaveBindingOverridesAsJson [保存/持久化/存储]覆盖数据，启动时用 LoadBindingOverridesFromJson [加载/恢复/读取/还原/导入]并应用|运行时改键会自动写回项目中的输入资源文件
+#AI 与导航
+NavMeshSurface/导航网格表面|收集场景几何并为指定代理类型[构建/烘焙/生成]导航网格|桥面可见却没有烘焙出可走区域，应该核对哪些设置|核对收集范围、[层掩码/LayerMask/包含层/图层/层级过滤]和几何来源，确保桥面被纳入构建|在场景里放一个代理就会自动烘焙整张地图
+NavMeshAgent.SetDestination/SetDestination|向导航代理提交新的[目标位置/目的地/目标点/寻路目标]|返回 true 能否直接判定 NPC 可以走到终点|不能，它只表示请求已提交，还要等计算结束并检查[路径状态/pathStatus/PathComplete/完整路径]|返回 true 就表示已经找到完整路径
+NavMeshAgent.pathPending/pathPending|判断代理是否仍在[计算路径/等待路径/寻路中/计算新路径]|刚下达移动命令时，为什么要等这个标记清除再检查到达条件|计算还没完成时，当前读到的可能是[旧路径/旧数据/上一次/上一条/未更新/未知]的距离，不能直接用来判断新目标|它为 false 就说明目标一定可达
+NavMeshAgent.pathStatus/pathStatus|区分代理路径是完整、[部分/局部/不完整]还是无效|NPC 只能走到断桥边，当前路径未能通往指定终点，哪个枚举值表示只找到一段路|[PathPartial/NavMeshPathStatus.PathPartial/部分路径] 表示只能走到可达部分的末端，应另选目标或提示无法到达|部分路径和完整路径都保证通向请求的终点
+NavMeshAgent.remainingDistance/remainingDistance|查询代理沿当前路径到终点的[剩余距离/剩余路程/路径距离]|路径距离还未知时，可能读到什么特殊值|此时可能得到[正无穷/无穷大/无限大/Infinity/无穷]，应等距离有效后再做阈值判断|该数值始终等于角色到目标的直线距离
+NavMeshAgent.stoppingDistance/stoppingDistance|设置代理接近终点时允许停止的[距离/半径/范围]|近战敌人不必和玩家中心重叠，怎样减少终点附近的来回调整|按[攻击距离/攻击范围/近战距离/攻击半径/攻击射程]设置合理停距，并根据碰撞体大小留出余量|这个属性决定代理能够通过的最窄门宽
+NavMesh.SamplePosition/SamplePosition|在指定半径内查询最接近给定坐标的[导航网格点/网格点/导航点/可行走点/可走点]|多层建筑中采样成功却落在楼上，为什么|采样主要依据空间距离，无法保证同一[楼层/层面/平面]，可限制高度差并另验路径连通性|采样成功就保证从当前位置可以走到该点
+NavMeshAgent.isStopped/isStopped|让代理暂停或恢复沿[已有路径/当前路径/原路径/现有路径]移动|对话结束后希望 NPC 沿未改变的原路线继续，如何操作|将该属性设回 [false/假]，前提是原路径仍然有效|一旦暂停就必然清除当前路径
+NavMeshAgent.ResetPath/ResetPath|主动[清除/清空/移除/删除]导航代理现有的路线|巡逻路线被清空后，怎样让 NPC 重新走向下一个巡逻点|对新巡逻点调用 [SetDestination/重新设置目的地/设置新目标] 发起新寻路请求|清空路径后代理会自动记住并恢复原巡逻路线
+NavMeshLink/导航链接/导航网格连接|连接两个分离的可行走区域以支持[跨越/跳跃/跨区/跨越断层]等路径|悬崖只允许从高处跳到低处，应该怎样设置链接|把起点放在高处、终点放在低处，并设为[单向/关闭双向/取消双向/禁用双向]通行|只要建好链接就会自动制作角色跳跃动画
+#游戏音频
+AudioListener/音频监听器|定义场景中接收声音的[听音位置/监听位置/听者位置/听者/耳朵]|切换场景后出现两个监听器的警告，常见原因是什么|常驻相机和新场景相机都启用了监听器，应只保留[一个/单个/1个]活动监听器|每个播放音效的物体都必须有自己的监听器
+AudioSource.PlayOneShot/PlayOneShot|在同一音源上[叠加/重叠/同时/并发]播放短音效|连续触发十次击中声后为什么声音异常响亮|多个音效可能[叠加/重叠/同时播放/混合]导致峰值过高，可以限制并发或降低音量|每次调用都会切断该音源上已有的所有声音
+AudioSource.spatialBlend/spatialBlend|调节音源在二维与三维空间处理之间的[混合比例/权重/比例/混合程度]|界面点击声不应受角色和镜头距离影响，通常设成多少|设为 [0/零/纯二维/完全2D]，让音效按二维方式播放|值越接近零，三维距离衰减越强
+AudioSource.rolloffMode/rolloffMode|选择三维音源随距离变化的[衰减曲线/衰减方式/衰减模式]|想让发动机声音在近距离平缓变化、远处迅速变小，该选哪种模式|选用 [Custom/自定义] 模式，根据距离编辑曲线|它用于设置声音播放的左右声道数量
+AudioSettings.dspTime/dspTime|读取基于音频采样处理的高精度[音频时钟/音频时间/音频时间轴/DSP时间]|节拍器为什么不宜仅依赖每帧累加计时|渲染[帧率/帧间隔/帧时间/掉帧]会波动，使用音频时钟作为排程基准能减少帧抖动的影响|该值就是当前渲染帧序号
+AudioSource.PlayScheduled/PlayScheduled|在音频时间轴的指定[绝对时间/绝对时刻/时间点]启动播放|希望半秒后开始播放，应传入怎样的时间值|用 [dspTime/音频时钟当前值/当前音频时间] 加上 0.5 秒作为目标时刻|传入 0.5 永远表示从现在起等待半秒
+AudioMixerGroup/混音器组/音频混合器组|将多个音源路由到同一组进行统一[混音/音量控制/处理/调节]|只调低背景音乐并保持人声响度，应该怎样布线|把音乐和人声送到[不同组/不同的组/独立组/不同混音组/不同的混音组/不同通道/分组]，只改音乐组的增益|同组内所有音源必须使用同一段音频剪辑
+AudioMixerSnapshot/混音快照/混音器快照|保存混音器的一组[参数状态/参数值/参数设置/混音状态]供切换|进水后希望声音在一秒内变闷，怎样避免混音参数瞬变|给水下快照配置滤波并调用 [TransitionTo/过渡/渐变]，把切换时间设为一秒|快照会把所有正在播放的声音录制成新的音频文件
+AudioSource.timeSamples/timeSamples|以[采样点/采样帧/样本/采样数]为单位读取或设置剪辑播放位置|采样率为 48000 Hz，播放位置为 96000 个采样帧，对应的时间是多少秒|用采样位置除以采样率得到 [2秒/两秒/第二秒/二秒/2s/2.0秒]，声道数不参与这一换算|它以毫秒为单位记录播放位置
+AudioListener.pause|统一暂停受监听器控制的[音源/声音/音效/音频播放]|暂停游戏音频后，怎样让菜单按钮仍然能发声|在菜单音源上启用 [ignoreListenerPause/忽略监听器暂停]，让它继续播放|设置它会自动冻结游戏的物理模拟
+#移动端适配
+Screen.safeArea/safeArea/屏幕安全区|获取屏幕上避开刘海等遮挡的[安全矩形/安全区域/可用区域/安全区]|全屏画布下如何将安全区像素矩形转换为归一化锚点|把矩形左右边界除以[屏幕宽度/屏宽/Screen.width]，上下边界除以[屏幕高度/屏高/Screen.height]，再更新锚点|其返回值已经是零到一之间的归一化锚点
+Screen.orientation/orientation|读取或指定应用的[屏幕方向/显示方向/横竖屏/屏幕朝向]|从竖屏转到横屏后，为什么返回按钮可能被刘海挡住|窗口尺寸和[安全区/安全区域/safeArea]可能变化，需要在新布局下重新计算控件边距|设置横屏后所有机型的安全区尺寸都会相同
+Application.targetFrameRate/targetFrameRate|为移动端设置期望的[渲染帧率/目标帧率/每秒帧数/FPS]|设置为 60 后实机仍达不到 60 帧，应先检查什么|结合设备刷新率和 [CPU/GPU/单帧耗时/帧耗时/温度/热降频] 负载定位瓶颈，目标值不保证实际帧率|将目标设为 120 就能让任何屏幕显示每秒 120 帧
+Screen.sleepTimeout/sleepTimeout|控制设备因长时间无操作而[自动休眠/熄屏/锁屏/休眠]的策略|进入长时间战斗观战模式要保持亮屏，退出后如何恢复系统设置|进入时使用 NeverSleep，退出时恢复 [SystemSetting/系统默认/系统设置/原设置]，避免持续耗电|该属性能阻止操作系统因内存紧张而结束应用
+Application.lowMemory/lowMemory|接收移动系统的[低内存/内存不足/内存压力]通知|收到警告时，优先处理哪些能快速释放的内容|优先清理可重新生成的[缓存/缩略图/未使用资源/闲置资源]，避免再分配大块内存|系统杀掉进程前一定会给出充足的清理时间
+OnApplicationPause|在应用被[暂停/挂起/切到后台/切入后台]或恢复时接收通知|为什么手游切到后台时就要保存关键进度|系统可能直接[终止/结束/杀死/回收/杀掉]后台进程，退出回调未必执行|它只会在玩家点击游戏内暂停按钮时触发
+OnApplicationFocus|在应用获得或失去[焦点/输入焦点]时收到回调|安卓设备弹出软键盘后收到失焦，能否据此断定应用已切到后台|不能，[软键盘/输入法/屏幕键盘]本身就可能导致失焦，需结合暂停状态判断|只要失去焦点就必然已经退出游戏
+Touch.fingerId/fingerId/手指编号|在传统触控 API 中跟踪同一次触摸跨帧的[标识/编号/身份/ID]|双指操作时第一根手指离开，为什么第二根可能接管原来的虚拟摇杆|触摸数组的[索引/下标/顺序]可能变化，应按按下时保存的 fingerId 匹配后续触摸|同一根手指在整个应用运行期间永远使用同一个编号
+TouchPhase.Canceled/Canceled/触摸取消|识别被系统[中断/取消/打断]的传统触摸操作|来电打断拖拽后，怎样避免角色持续移动|在取消分支中[清空/重置/释放/归零/清除]摇杆状态和触摸绑定，不要只处理正常抬起|所有触摸最终都只会以 Ended 结束
+Handheld.Vibrate/Vibrate|请求支持的移动设备执行一次[振动/震动/振动反馈]|策划需要精确控制振动的强度和持续时间，这个无参接口可以直接满足吗|不能，需要结合设备能力接入[平台接口/原生接口/原生插件/平台插件/触觉插件/原生API]并尊重用户设置|它的两个参数分别指定强度和毫秒数
 `;
 
 const sequences = [
@@ -350,7 +560,14 @@ const sequences = [
   ["资源管理","按依赖关系排列一次 Addressables 预制体加载和手动实例化流程。",["调用 LoadAssetAsync 获取句柄","确认加载成功并读取 Result","用该资源调用 Object.Instantiate","销毁所有手动创建的实例并等待销毁生效","不再使用资源后释放加载句柄"],"手动实例化不会为源资源自动增加 Addressables 引用，句柄应覆盖使用期。"],
   ["性能优化","用一个作业写入新分配的 NativeArray，按安全访问顺序排列。",["分配数组","把数组传给作业并调度","对本次作业句柄调用 Complete","在主线程读取计算结果","释放该数组"],"读取前先完成写入作业，最后一次访问后再释放。"],
   ["游戏网络","按时间排列单次输入的客户端预测与服务器校正流程。",["采集并编号输入","本地预测并发送该输入","服务器处理该输入并返回权威快照","客户端按快照恢复权威状态","重放快照尚未确认的后续输入"],"从已确认的基线重放，避免同一个输入被重复应用。"],
-  ["测试与开发工具","按依赖顺序排列 IL2CPP 玩家构建中的主要编译步骤。",["把 C# 编译成托管程序集","对生成的程序集执行托管代码裁剪","把保留的 IL 转换为 C++","用平台编译器生成目标代码","链接成原生二进制文件"],"先生成并裁剪托管程序集，再转换、编译并链接。"]
+  ["测试与开发工具","按依赖顺序排列 IL2CPP 玩家构建中的主要编译步骤。",["把 C# 编译成托管程序集","对生成的程序集执行托管代码裁剪","把保留的 IL 转换为 C++","用平台编译器生成目标代码","链接成原生二进制文件"],"先生成并裁剪托管程序集，再转换、编译并链接。"],
+  ["游戏框架与架构","关卡编辑器使用命令模式撤销移动。只记录执行成功的命令，按顺序排列一次移动及随后的撤销。",["记录物件移动前的位置","执行移动并确认成功","将成功的命令压入撤销栈","用户点击撤销，弹出栈顶命令","使用该命令记录的位置恢复物件"],"执行前保存旧状态，成功后再入栈。撤销时按后进先出的顺序恢复。"],
+  ["动画系统","用角色本帧的水平速度驱动一维 Blend Tree，按数据依赖排列。",["读取角色本帧的世界速度向量","把该向量投影到水平面","计算投影向量的长度","用计算结果设置 Animator 的 Speed 参数","混合树根据新参数计算各动作权重"],"只取水平分量可以避免跳跃或下落速度影响走跑混合。Speed 在这里表示水平速率。"],
+  ["游戏数学","根据点积判断目标是否在角色前方的视野锥内。已知前向量为单位向量，目标与角色不重合，按数据依赖排列。",["用目标位置减去角色位置","归一化所得方向向量","计算单位方向与角色前向量的点积","将点积和半视场角的余弦作比较","若点积不小于阈值则判为在视野锥内"],"两个单位向量的点积等于夹角余弦。完整视场角的一半才是相对正前方的最大偏角，此测试不包含遮挡检测。"],
+  ["输入系统","玩家把跳跃键从空格改为 J。使用 Input System 的交互式重绑定，按一次成功改键并保存的流程排列。",["禁用当前正在监听的跳跃动作","为该动作创建交互式重绑定操作","调用操作的 Start 开始监听","玩家按 J，操作完成并应用绑定覆盖","将新覆盖序列化并保存到本地"],"先停止原动作，再监听新按键。保存的是覆盖数据。完成或取消后还应释放操作并恢复动作的启用状态。"],
+  ["AI 与导航","点击地面后让 NPC 移动。要求先吸附到导航网格，再提交目标，并在寻路结束后验证路径，按顺序排列成功分支。",["通过相机射线取得点击的地面坐标","用 SamplePosition 在该坐标附近取得导航点","将采样得到的位置传给 SetDestination","确认本次路径计算已结束","检查 pathStatus 是否为 PathComplete"],"采样只解决目标点的位置问题。提交请求后还要等待路径计算，才能判断这次路线是否完整。"],
+  ["游戏音频","两段同采样率、正常速率的音乐用两个音源无缝衔接。已知第一段的开始时刻，按计算第二段排程时间的依赖顺序排列。",["读取第一段剪辑的 samples 和 frequency","用 samples 除以浮点数形式的 frequency 求时长秒数","把时长加到第一段的 DSP 开始时刻上","把得到的绝对时刻传给第二个音源的 PlayScheduled"],"采样帧数除以采样率得到秒数，注意避免整数除法。提前排程可以减少渲染帧抖动对衔接的影响。"],
+  ["移动端适配","设备旋转后，重新布局全屏画布下的安全区容器。按依赖顺序排列，假设容器没有额外边距。",["等新方向的窗口尺寸生效","读取更新后的 Screen.safeArea 和窗口宽高","将矩形最小点与最大点分别按宽高归一化","把得到的两个向量写入 anchorMin 和 anchorMax","检查按钮在新锚点布局下是否避开遮挡"],"使用同一时刻的安全区和窗口尺寸。全屏父矩形下，水平分量除以宽度，垂直分量除以高度。"]
 ];
 
 const types = ["单选题","多选题","判断题","排序题","填空题","简答题"];
@@ -440,10 +657,21 @@ const main = document.querySelector("main");
 const nav = document.querySelector("nav");
 const storageKey = "lwy-unity-quiz-v1";
 const warning = document.querySelector("#warning");
+const theme = document.querySelector(".theme");
+function applyTheme(dark) {
+  document.documentElement.classList.toggle("dark",dark);
+  theme.setAttribute("aria-checked",String(dark));
+  document.querySelector('meta[name="theme-color"]').content=dark?"#1b1b1d":"#ffffff";
+}
+theme.addEventListener("click",()=>{
+  const dark=!document.documentElement.classList.contains("dark");
+  applyTheme(dark);
+  try { localStorage.setItem("lwyblog-dark",dark?"1":"0"); } catch { storageWarning(); }
+});
 let state = {wrong:[],stats:{},session:null};
 function storageWarning() { warning.textContent = "浏览器存储不可用，本次练习记录可能无法保留。"; }
 try {
-  document.documentElement.classList.toggle("dark",localStorage.getItem("lwyblog-dark")==="1");
+  applyTheme(localStorage.getItem("lwyblog-dark")==="1");
   const saved = localStorage.getItem(storageKey);
   if (saved) state = JSON.parse(saved);
 } catch { storageWarning(); }
@@ -453,6 +681,7 @@ function save() {
 const escapeHTML = text => String(text).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
 const percent = (n,total) => total ? Math.round(100*n/total)+"%" : "—";
 const arrow = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>';
+const icon = (paths,size=21) => `<svg width="${size}" height="${size}" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">${paths}</svg>`;
 const icons = [
   '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4" fill="currentColor"/>',
   '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="m7 12 3 3 7-7"/>',
@@ -465,9 +694,10 @@ const config = {module:"",type:"",count:20,random:true,mix:true};
 let page = "home";
 function show(view,html) {
   page = view;
+  const active = view==="quiz" || view==="result" ? "home" : view;
   nav.innerHTML = [["home","练习"],["library","题库"],["wrong","错题"],["stats","统计"]]
     .filter(([id])=>id!=="wrong" || state.wrong.length)
-    .map(([id,label])=>`<button data-action="${id}" ${id===view?'aria-current="page"':""}>${label}</button>`).join("");
+    .map(([id,label])=>`<button data-action="${id}" ${id===active?'aria-current="page"':""}>${label}</button>`).join("");
   main.innerHTML = html;
   main.focus({preventScroll:true});
   window.scrollTo(0,0);
@@ -494,13 +724,16 @@ function home() {
   const s = state.session;
   show("home",`
     <div class="hero"><h1>Unity 面试题库</h1>
-      <p><b>${bank.length.toLocaleString("en-US")}</b> 道题　·　<b>${modules.length}</b> 个模块　·　<b>6</b> 种题型</p>
-      ${document.querySelector("#island").innerHTML}
+      <p><span><b>${bank.length.toLocaleString("en-US")}</b> 道题</span><i></i><span><b>${modules.length}</b> 个模块</span><i></i><span><b>${types.length}</b> 种题型</span></p>
+      ${document.querySelector("#landscape").innerHTML}
     </div>
-    ${s ? `<div class="resume row"><div><strong>上次练习</strong>　${s.results.length} / ${s.ids.length} 题</div><button class="primary" data-action="resume">继续作答</button></div>`:""}
+    ${s ? `<div class="resume row">
+      <div>${icon('<path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-5z"/>',18)}<strong>上次练习</strong><small>已答 ${s.results.length} / ${s.ids.length} 题</small></div>
+      <progress value="${s.results.length}" max="${s.ids.length}" aria-label="上次练习进度"></progress>
+      <button data-action="resume">继续作答</button></div>`:""}
     <div class="columns">
       <section class="panel form">
-        <div class="row"><h2>练习设置</h2><small id="available"></small></div>
+        <div class="row"><h2 class="panel-heading">${icon('<path d="M4 6h5m4 0h7M4 12h10m4 0h2M4 18h3m4 0h9"/><circle cx="11" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="9" cy="18" r="2"/>')}练习设置</h2><small id="available"></small></div>
         ${filters(config)}
         <div><div class="legend">题目数量</div><div class="counts">${[20,50,100,200,"全部"].map(n=>
           `<button data-action="count" data-n="${n}" aria-pressed="${n===config.count}" class="${n===config.count?"selected":""}">${n}</button>`).join("")}</div></div>
@@ -511,14 +744,14 @@ function home() {
       </section>
       <aside class="stack">
         <section class="panel">
-          <div class="row"><h3>练习记录</h3><button class="link" data-action="stats">查看统计 ›</button></div>
+          <div class="row"><h3 class="panel-heading">${icon('<path d="M3 3v18h18M8 16v-5m5 5V5m5 11V9"/>')}练习记录</h3><button class="link" data-action="stats">查看统计 ›</button></div>
           ${totals()}
           ${state.wrong.length?`<button style="width:100%" data-action="wrong">回顾错题 · ${state.wrong.length}</button>`:
             '<p class="note">答错的题目会自动加入错题本</p>'}
         </section>
         <section class="panel">
-          <div class="row"><h3>题型预览</h3><button class="link" data-action="library">全部题目 ›</button></div>
-          <div class="types">${types.map((t,i)=>`<button data-action="preview" data-n="${i}"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">${icons[i]}</svg>${t}</button>`).join("")}</div>
+          <div class="row"><h3 class="panel-heading">${icon('<path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/>')}题型预览</h3><button class="link" data-action="library">全部题目 ›</button></div>
+          <div class="types">${types.map((t,i)=>`<button data-action="preview" data-n="${i}">${icon(icons[i],23)}${t}</button>`).join("")}</div>
         </section>
       </aside>
     </div>`);
@@ -526,7 +759,7 @@ function home() {
 }
 function updateCount() {
   const n = filtered(bank,config).length;
-  document.querySelector("#available").textContent = "可选 "+n+" 题";
+  document.querySelector("#available").textContent = "可选 "+n.toLocaleString("en-US")+" 题";
   document.querySelector('[data-action="start"]').disabled = !n;
   document.querySelector("#hint").textContent = n ?
     "本次共 "+Math.min(n,Number(config.count)||n)+" 题 · 提交后立即显示答案和解析" : "该模块暂无此题型，请更换筛选条件。";
@@ -534,7 +767,7 @@ function updateCount() {
 function stats() {
   show("stats",`<div class="center stack"><div class="row"><h2 class="section">个人统计</h2><button data-action="home">返回练习</button></div>
     <section class="panel">${totals()}<p class="note">按提交次数统计，记录仅保存在当前浏览器。</p></section>
-    <section class="panel stack"><h3>模块正确率</h3>${modules.map(m=>{
+    <section class="panel stack modules"><h3>模块正确率</h3>${modules.map(m=>{
       const {hits,attempts}=state.stats[m]||{hits:0,attempts:0};
       return `<div><div class="row"><strong>${m}</strong><small>${hits} / ${attempts}　${percent(hits,attempts)}</small></div>
       <progress aria-label="${m}" value="${hits}" max="${attempts||1}"></progress></div>`;
@@ -661,7 +894,7 @@ function finish() {
   state.session=null;
   save();
   show("result",`<div class="center stack">
-    <section class="panel stack"><h2 class="section">本次成绩</h2>
+    <section class="panel stack result"><h2 class="section">本次成绩</h2>
       <div class="stat"><div><b>${Math.round(hits*100/ids.length)} 分</b><small>满分 100</small></div>
       <div><b>${hits}</b><small>正确</small></div><div><b>${missed.length}</b><small>错误</small></div>
       <div><b>${remaining}</b><small>未提交</small></div></div>
