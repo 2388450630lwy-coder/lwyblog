@@ -14,12 +14,22 @@ const NAV_ITEMS = [
   { label: "分类", path: "/categories" },
   { label: "标签", path: "/tags" },
   { label: "归档", path: "/archive" },
+  { label: "Unity 题库", path: "/unity-quiz.html" },
 ];
 
 export default function Header({ dark, onThemeChange, onNavPreload }: HeaderProps) {
   const navigate = useNavigate();
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const openItem = (path: string) => {
+    setMobileMenuOpen(false);
+    if (path === "/unity-quiz.html") {
+      window.location.assign(path);
+    } else {
+      navigate(path);
+    }
+  };
 
   const isActive = (path: string) => {
     if (path === "/") return location.pathname === "/";
@@ -81,7 +91,7 @@ export default function Header({ dark, onThemeChange, onNavPreload }: HeaderProp
               <Button
                 key={item.path}
                 type="text"
-                onClick={() => navigate(item.path)}
+                onClick={() => openItem(item.path)}
                 onMouseEnter={() => onNavPreload?.(item.path)}
               >
                 {item.label}
@@ -157,10 +167,7 @@ export default function Header({ dark, onThemeChange, onNavPreload }: HeaderProp
               <Button
                 key={item.path}
                 type={isActive(item.path) ? "primary" : "text"}
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  navigate(item.path);
-                }}
+                onClick={() => openItem(item.path)}
               >
                 {item.label}
               </Button>
