@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f8f3">
+<title>Unity 面试题库 · lwy</title>
+<style>
+* { box-sizing:border-box }
+:root {
+  --paper:#f7f8f3; --card:#fff; --ink:#203934; --muted:#627670; --line:#dbe4dc;
+  --green:#116b52; --mint:#e5f5eb; --soft:#f2f6f2; --red:#b34430; --pink:#fff0e9; --gold:#f6b34b;
+  font:16px/1.6 "PingFang SC","Microsoft YaHei",system-ui,sans-serif; color:var(--ink); background:var(--paper)
+}
+.dark {
+  color-scheme:dark; --paper:#16231f; --card:#20312d; --ink:#edf8ef; --muted:#acbfb8; --line:#394e45;
+  --green:#8de1b7; --mint:#24493c; --soft:#283c35; --red:#ffac94; --pink:#482d28
+}
+body { margin:0; min-height:100vh; background-image:radial-gradient(var(--line) .75px,transparent .9px); background-size:20px 20px }
+button,input,textarea,select { font:inherit; color:inherit; min-width:0 }
+button,a,select,label { -webkit-tap-highlight-color:transparent; touch-action:manipulation; cursor:pointer }
+button,a { transition:background .16s,transform .16s; font-weight:650 }
+button { border:0; border-radius:12px; background:var(--soft); min-height:44px; padding:9px 16px }
+button:not(:disabled):active { transform:translateY(2px) }
+:focus-visible:not(main) { outline:3px solid #d79522; outline-offset:3px }
+:disabled { cursor:default; opacity:.48 }
+a { color:inherit; text-decoration:none }
+h1,h2,h3,p { margin:0; overflow-wrap:anywhere }
+h1 { font-size:clamp(30px,4vw,46px); line-height:1.25; letter-spacing:-.04em }
+h2 { font-size:21px; line-height:1.45 }
+h3 { font-size:17px }
+small,.muted { font-size:14px; color:var(--muted); font-weight:450 }
+strong,b { font-weight:750 }
+svg { flex:none; vertical-align:middle }
+header { background:var(--card); border-bottom:1px solid var(--line) }
+.wrap,main { width:min(100% - 40px,970px); margin:auto }
+.row,.wrap,nav,.actions,.brand,.checks,.counts,.stat,.key { display:flex; align-items:center; gap:12px }
+.row,.wrap,.actions,.stat { justify-content:space-between }
+.wrap { min-height:72px }
+nav { gap:6px }
+nav button,.link { background:transparent; color:var(--muted); font-size:15px }
+nav button[aria-current],.selected,.link:hover,nav button:hover { background:var(--mint); color:var(--green) }
+.brand { font-size:15px; gap:9px }
+.brand b { font:800 23px/1 system-ui; letter-spacing:-1px }
+.brand span { padding-left:14px; margin-left:6px; border-left:1px solid var(--line); font-weight:500; color:var(--muted) }
+main { padding:32px 0 56px; outline:0 }
+.hero { position:relative; padding:30px 0 36px 8px; margin-bottom:12px }
+.hero p { margin-top:12px; color:var(--muted); font-size:15px }
+.hero b { color:var(--green); font:750 18px system-ui }
+.hero svg { position:absolute; right:0; top:-27px; height:calc(100% + 42px); max-width:44% }
+.columns { display:grid; grid-template-columns:1.55fr 1fr; gap:22px; align-items:start }
+.stack { display:grid; gap:18px; min-width:0 }
+.panel { padding:26px; border:1px solid var(--line); border-radius:22px; background:var(--card); box-shadow:0 4px 0 #233a3110; min-width:0 }
+.form { display:grid; gap:24px; padding:30px }
+.form h2:before,.section:before { display:inline-block; content:""; background:var(--gold); width:5px; height:18px; margin-right:10px; border-radius:4px; vertical-align:-1px }
+.filters { display:grid; grid-template-columns:1fr 1fr; gap:16px }
+label,.legend { font-size:15px; font-weight:650; display:block }
+select,input[type=search],input[type=text],textarea { width:100%; border:1px solid var(--line); border-radius:12px; padding:12px; background:var(--card); font-size:16px; font-weight:450 }
+select { margin-top:8px; height:50px; text-overflow:ellipsis }
+.counts { margin-top:9px; gap:8px }
+.counts button { flex:1; padding-inline:0; border:1px solid var(--line); background:var(--card) }
+.counts .selected,.option.selected { border-color:var(--green); background:var(--mint); color:var(--green); box-shadow:inset 0 0 0 1px var(--green) }
+.checks { gap:24px; flex-wrap:wrap }
+.checks label { display:flex; gap:8px; align-items:center; font-weight:500 }
+input[type=checkbox] { width:18px; height:18px; margin:0; accent-color:var(--green) }
+.primary { background:#116b52; color:white; padding:13px 24px; box-shadow:0 3px 0 #084535 }
+.primary:hover { background:#0c5b46 }
+.primary svg { margin-left:10px }
+.form .primary { font-size:18px; min-height:55px; width:100% }
+.note { text-align:center; margin-top:12px; font-size:13px; color:var(--muted) }
+.stat { margin:17px 0; gap:0; text-align:center }
+.stat div { flex:1; border-right:1px solid var(--line) }
+.stat div:last-child { border:none }
+.stat b { display:block; font:750 26px/1.4 system-ui; font-variant-numeric:tabular-nums }
+.stat small { font-size:13px }
+progress { display:block; appearance:none; border:0; width:100%; height:8px; border-radius:8px; overflow:hidden; background:var(--soft); accent-color:var(--green) }
+progress::-webkit-progress-bar { background:var(--soft) }
+progress::-webkit-progress-value { background:var(--green); border-radius:6px }
+.types { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:15px }
+.types button { display:grid; justify-items:center; gap:5px; font-size:14px; color:var(--green); padding:12px 0; font-weight:600 }
+.types button:hover,.option:not(:disabled):hover { background:var(--mint) }
+.link { padding:4px 8px; min-height:34px; color:var(--green); font-size:14px }
+.resume { background:var(--mint); border-radius:15px; margin:0 0 20px; padding:14px 20px }
+.center { width:min(100%,760px); margin:auto }
+.tag { display:inline-block; border-radius:7px; padding:3px 9px; font-size:13px; font-weight:650; color:var(--green); background:var(--mint); margin-right:8px }
+.question { margin:20px 0 24px; font-size:clamp(19px,3vw,23px); line-height:1.6 }
+.option { display:flex; align-items:center; gap:12px; text-align:left; padding:13px 16px; color:inherit; background:var(--card); border:1px solid var(--line); font-weight:500; overflow-wrap:anywhere }
+.key { border-radius:8px; background:var(--soft); width:30px; height:30px; justify-content:center; font:700 15px system-ui; flex:none }
+.selected .key { background:var(--green); color:var(--card) }
+.choices { display:grid; gap:12px }
+.choices .option:disabled { opacity:1 }
+.sort { flex:1; min-width:0 }
+.sort button { padding:6px 12px; font-size:18px; min-height:40px }
+.sort span { flex:1 }
+.good,.bad,.explain { border-radius:13px; padding:16px; overflow-wrap:anywhere }
+.good { background:var(--mint); color:var(--green); border-color:var(--green) }
+.bad { background:var(--pink); color:var(--red); border-color:var(--red) }
+.explain { background:var(--soft) }
+.explain p,.good p,.bad p { margin-top:6px; font-size:15px; white-space:pre-line }
+.actions { flex-wrap:wrap; margin:2px 0 }
+.actions .primary { flex:1 }
+details { overflow-wrap:anywhere }
+summary { cursor:pointer; font-weight:600 }
+details.panel { padding:19px 22px; border-radius:16px }
+details[open] summary { margin-bottom:14px }
+details p { padding:4px 0 }
+#warning { color:var(--red); text-align:center; background:var(--pink); font-size:14px }
+@media(max-width:760px) {
+  .wrap,main { width:calc(100% - 28px) }
+  .wrap { min-height:60px; gap:4px }
+  .brand span { display:none }
+  nav { gap:0 }
+  nav button { font-size:14px; padding:7px 10px; min-height:40px }
+  main { padding:19px 0 36px }
+  .hero { padding:18px 0 21px 3px }
+  .hero svg { right:-6px; max-width:32%; height:100%; top:0 }
+  .hero p { font-size:13px; margin-top:8px }
+  .hero b { font-size:15px }
+  .columns { grid-template-columns:1fr; gap:18px }
+  .panel { padding:20px; border-radius:18px }
+  .form { gap:20px }
+  .filters { gap:10px; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr) }
+  select { padding:8px; height:46px }
+  .checks { gap:17px }
+  .actions { gap:8px }
+  .quiz { padding-bottom:calc(70px + env(safe-area-inset-bottom)) }
+  .quiz .actions { position:fixed; bottom:0; left:0; right:0; z-index:1; margin:0; background:var(--card); border-top:1px solid var(--line); padding:12px 14px calc(14px + env(safe-area-inset-bottom)) }
+  .quiz [role=status] { scroll-margin-bottom:calc(90px + env(safe-area-inset-bottom)) }
+  .actions button { padding-inline:12px }
+  .option { padding:12px; gap:9px }
+  .sort button { padding:4px 10px }
+  .row { gap:7px }
+  .resume { padding:12px }
+  .question { margin:14px 0 18px }
+}
+@media(max-width:370px) {
+  .hero svg { display:none }
+  .panel { padding:16px }
+  nav button { padding:6px }
+  .brand { gap:3px }
+  .actions button { font-size:14px }
+  .filters { grid-template-columns:1fr }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/#/" aria-label="返回 lwy 博客">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+      <b>lwy</b><span>返回博客</span>
+    </a>
+    <nav aria-label="题库导航"></nav>
+  </div>
+</header>
+<div id="warning" role="status"></div>
+<noscript>请在开启 JavaScript 的 Safari、Chrome 或 Edge 浏览器中打开本页进行练习。</noscript>
+<main tabindex="-1"></main>
+<template id="island">
+<svg viewBox="0 0 380 192" aria-hidden="true" fill="none" stroke-linejoin="round">
+  <defs>
+    <g id="tree" stroke="#284e42" stroke-width="2.4">
+      <path d="M-3 0v-18h6V0l-3 2z" fill="#c4884d"/>
+      <path d="M0-57-19-19 0-10 19-19Z" fill="#61b88a"/>
+      <path d="M0-57v47l19-9z" stroke="none" fill="#328563"/>
+      <path d="M0-70-15-37 0-30 15-37Z" fill="#9dd678"/>
+      <path d="M0-70v40l15-7z" fill="#55ac78" stroke="none"/>
+    </g>
+    <g id="block" stroke="#264c42" stroke-width="2.5">
+      <path d="M0 0 26-13 52 0v31L26 45 0 31Z" fill="#e98b32"/>
+      <path d="M0 0 26 13v32L0 31Z" fill="#ffc353"/>
+      <path d="M0 0 26-13 52 0 26 13Z" fill="#ffe59c"/>
+    </g>
+    <path id="spark" d="M0-9 2-2 9 0 2 2 0 9-2 2-9 0-2-2Z" fill="#ffc645" stroke="#966b30" stroke-width="1.2"/>
+  </defs>
+  <ellipse cx="206" cy="161" rx="115" ry="17" fill="#528467" opacity=".11"/>
+  <path d="M9 112c40 18 81-18 57-30-23-10-21 44 49 26M284 61c39-19 51 33 85-7" stroke="#88ad9c" stroke-width="2" stroke-dasharray="5 6"/>
+  <g stroke="#284e42" stroke-width="2.8">
+    <path d="M85 98v25l119 58 119-58V98Z" fill="#c0804c"/>
+    <path d="M204 181v-34l119-49v25Z" fill="#965e40"/>
+    <path d="M85 93v15l119 58 119-58V93Z" fill="#55a572"/>
+    <path d="M204 166v-15l119-58v15Z" fill="#378064"/>
+    <path d="M85 93 204 36 323 93 204 151Z" fill="#b9e18a"/>
+    <path d="m118 98 88 42 80-40" stroke="#d7efa7" stroke-width="3"/>
+    <path d="M243 74V9" stroke-width="3.5"/>
+    <path d="m243 9 39 11-39 12Z" fill="#ff8256"/>
+  </g>
+  <use href="#tree" transform="translate(137 92) scale(.86)"/>
+  <use href="#tree" transform="translate(283 97) scale(.94)"/>
+  <use href="#tree" transform="translate(258 112) scale(.63)"/>
+  <path d="m165 104 42 21 39-20-41-19Z" fill="#609e61" opacity=".6"/>
+  <use href="#block" transform="translate(163 50) scale(1.5)"/>
+  <path d="M174 77c0-13 17-7 17 3 0 7-9 5-9 11m0 6v1" stroke="#66401d" stroke-width="5.4" stroke-linecap="round"/>
+  <use href="#block" transform="translate(66 51) scale(.5)"/>
+  <use href="#spark" transform="translate(144 16)"/>
+  <use href="#spark" transform="translate(332 105) scale(.8)"/>
+  <use href="#spark" transform="translate(52 136) scale(.7)"/>
+</svg>
+</template>
+<script id="quiz-engine">
+"use strict";
+// 每行依次为术语、用途、追问、要点和常见误解。方括号标明简答题评分词，斜杠分隔同义词。
+const topics = `
+#C# 基础与进阶
+泛型/Generics|用[类型参数]复用算法和容器|怎样限制 T 只能是引用类型|使用 [where] T : [class] 约束|所有类型参数在运行时都变为 object
+委托/Delegate|以类型安全的方式保存[方法/函数]引用|一个委托能否依次调用多个方法|可以通过 += 组合为[多播/调用列表/多个方法]委托|只允许绑定静态方法
+事件/event|限制[发布/触发/调用]通知的权限并允许外部订阅|长期存活的发布者可能造成什么问题|忘记[退订/取消订阅/移除监听/解除订阅]可能使订阅者被持续引用|外部订阅者可以直接调用普通的公开事件
+闭包/Closure|让匿名函数[捕获/访问]外部局部变量|捕获变量后再修改该变量，通常读到什么|读取调用时的[当前值/新值/最新值/修改后]，因为捕获的是变量|创建时总会复制并冻结变量的值
+装箱/Boxing|将值类型包装为[对象/object/引用类型]|频繁把 int 传给 object 参数有什么代价|可能产生托管堆[分配/GC/垃圾]压力|把类实例赋给 object 就一定会装箱
+Dictionary/字典|按[键/key]快速查找关联的值|如何避免查找缺失键时抛出异常|调用 [TryGetValue] 并检查返回值|索引器读取不存在的键会自动返回默认值
+HashSet/哈希集合|按相等规则对元素[去重/唯一/不重复]|重复添加已有元素会怎样|Add 返回 [false/假]，集合大小不变|允许同一个相等元素重复存入
+List/列表|按[索引/下标]访问可变长度的顺序集合|已知元素数量时怎样减少增长开销|提前设置[容量/Capacity/预分配]以减少扩容拷贝|在头部插入元素永远只需常数时间
+async/async 关键字|声明可使用 [await] 的异步方法|会不会自动把方法移到后台线程|它[不会/不保证/不自动/不一定]自动切换线程，挂起前的代码可同步运行|方法体一定在独立工作线程执行
+struct/结构体|声明具有[值语义/值类型]的数据结构|普通赋值时引用类型字段怎样复制|字段保存的[引用/地址]被复制，指向的对象仍可共享|普通赋值一定会递归复制所有对象
+IDisposable|为资源提供显式[释放/清理/Dispose]协议|如何让离开作用域时自动调用 Dispose|用 [using] 语句或声明管理生命周期|GC 每次回收对象前都会自动调用 Dispose
+#Unity 生命周期
+Awake|在脚本实例加载时进行一次[初始化/初始设置]|同一实例反复启用会重复调用吗|每个脚本实例只执行[一次/1次]，重新启用走 OnEnable|每次重新启用组件都会再执行
+OnEnable|在组件变为[启用/激活]且对象处于活动层级时响应|这里订阅的事件适合在哪配对退订|通常在 [OnDisable] 里移除监听|同一脚本实例一生最多执行一次
+Start|在脚本首次 [Update/帧更新] 前执行一次启动逻辑|脚本一直处于禁用状态会怎样|要等脚本[启用/激活]并可运行时才执行|即使脚本一直禁用也一定在场景加载时执行
+Update|按渲染[帧/每帧]处理常规游戏逻辑|按每秒速度移动时如何降低帧率影响|将速度乘以本帧的 [deltaTime/时间间隔/时间差]|每秒固定执行 50 次
+FixedUpdate|按[固定时间步/固定步长/固定间隔]执行物理相关逻辑|一个渲染帧中可能执行几次|可能为[零/0]次，也可能执行[多/几]次|每个渲染帧必定恰好执行一次
+LateUpdate|在当帧所有 [Update] 执行完后更新|跟随相机为什么常放在这里|能读取角色本帧[移动后/更新后/最新/最终]的位置|它总在同帧 Update 之前执行
+OnDisable|在行为被[禁用/停用/失活]时做清理|池化对象归还时为什么适合在这里退订|对象可能只失活而没有被[销毁/Destroy]，监听仍可能收到消息|只有退出应用时才会执行
+OnDestroy|在曾激活的对象[销毁/Destroy]时接收回调|移动端能否只在这里保存重要进度|[不能/不可靠/不保证/可能不]，系统终止进程时可能没有回调|移动系统强制结束进程也保证调用
+协程/Coroutine|用 yield 将一段流程分散到[多帧/跨帧/不同帧]执行|能否靠它避免纯计算阻塞主线程|同步计算仍在[主线程/主循环]上执行，应分帧或另行调度|启动后整段逻辑自动移到后台线程
+WaitForSeconds|让协程等待一段[缩放/游戏时间/timeScale]时间|暂停缩放时间时如何继续计时|改用 [WaitForSecondsRealtime/未缩放时间/实时] 等待|不受 Time.timeScale 影响
+Time.timeScale/timeScale|调整游戏[时间流速/时间缩放/时间比例/时间速度]|设为零后菜单动画可使用什么时间增量|使用 [unscaledDeltaTime/未缩放时间/不受缩放] 驱动菜单|设为零会停止所有 Update 回调
+#Unity 物理系统
+Rigidbody/刚体|让三维对象参与[刚体/动力学/物理]模拟|怎样交给脚本控制而不受普通力驱动|将 [isKinematic/运动学] 设为 true，再按需移动|添加它会自动生成匹配的碰撞体
+Collider/碰撞体|定义三维物理检测的[形状/边界/几何体]|禁用 MeshRenderer 会让它失效吗|[不会/不影响/独立]，物理组件和渲染组件独立启用|必须搭配可见的网格渲染器才能工作
+isTrigger|让碰撞体报告[重叠/触发]而不产生普通阻挡|物体进入三维触发区域时使用什么回调|满足物理交互条件时使用 [OnTriggerEnter]|开启后会像实体墙一样阻挡普通刚体
+Physics.Raycast/Raycast|沿一条[射线/直线]查询三维碰撞体|如何只检测指定层|传入 [LayerMask/层掩码/层遮罩] 过滤目标|默认返回射线上全部命中对象的数组
+Physics.SphereCast/SphereCast|沿方向扫掠一个[球/球体]进行检测|相比无宽度射线多了什么形状参数|用[半径/radius]指定扫掠的范围|与零宽度射线完全等价
+Physics.OverlapSphere/OverlapSphere|找出与指定[球形区域/球体/球形范围]重叠的碰撞体|高频调用如何减少结果数组分配|使用 [OverlapSphereNonAlloc/NonAlloc] 和复用缓冲区并检查容量|返回结果保证按距离排序
+ForceMode.Impulse/Impulse|对刚体施加考虑质量的瞬时[冲量/冲击]|同等冲量下质量翻倍会怎样|速度变化量变为原来的[一半/二分之一/0.5/1／2]|速度变化完全忽略质量
+ForceMode.VelocityChange/VelocityChange|直接指定不受质量影响的[速度变化/速度增量]|相同参数作用于不同质量的自由刚体有何差别|产生的速度增量[相同/一样/一致/无差别]，不乘时间步|质量越大速度增量越小
+连续碰撞检测/CCD|降低高速物体[穿透/穿墙/漏检]的概率|为何不对所有刚体开启高精度模式|更多检测会增加[开销/成本/耗时/计算量]，应按高速物体需求选用|保证任何速度下都不会穿透
+Rigidbody.MovePosition/MovePosition|在物理步中移动[运动学/kinematic]刚体到目标位置|通常应在哪个回调计算移动目标|在 [FixedUpdate/固定更新] 中按物理步长更新|参数表示要持续施加的力
+PhysicMaterial/物理材质/PhysicsMaterial|控制三维接触面的[摩擦/摩擦力]与弹性|怎样调出更容易滑动的接触面|[降低/减小/调低/减少]摩擦系数并检查双方的合并模式|它决定网格的光照颜色
+#UI 框架
+Canvas/画布|作为 UGUI 元素的[绘制/渲染]容器|频繁变化的倒计时如何减少对静态界面的影响|可将动态区域放入[子画布/独立画布/单独的Canvas/子Canvas/拆分]以隔离重建|整个场景只能有一个画布
+CanvasScaler|为不同屏幕配置 UI [缩放/适配]规则|Scale With Screen Size 以什么尺寸为基准|以[参考分辨率/ReferenceResolution/设计分辨率]为基准计算缩放|只改变三维模型世界坐标
+RectTransform|描述 UI 矩形的尺寸、位置和[锚点/anchor]|旋转和缩放围绕哪个归一化参考点|围绕 [pivot/轴心/枢轴] 进行变换|锚点永远相对屏幕而非父矩形
+GraphicRaycaster|对画布上的图形进行[射线/命中/点击]检测|纯装饰图片怎样避免挡住下方按钮|关闭图片的 [raycastTarget/射线目标] 属性|只检测带三维刚体的对象
+EventSystem|协调 UI 输入模块并[分发/派发/传递]事件|负责解析设备输入的配套组件是什么|由适配输入方案的[输入模块/InputModule]处理输入|它负责将纹理打包成图集
+CanvasGroup|统一控制一组 UI 的[透明度/alpha]和交互|透明面板仍拦截点击怎么办|将 [blocksRaycasts/阻挡射线] 设为 false 并检查子组|alpha 为零就一定不会拦截点击
+ScrollRect|让视口中的内容可以[滚动/滑动/拖动]|哪个引用指定被移动的内容节点|通过 [content/内容节点] 指向要移动的 RectTransform|会自动为百万条数据实现虚拟化
+虚拟列表/列表虚拟化|让可见区域[复用/重用/循环利用]少量列表项|旧图片异步回来覆盖新行怎么办|回调中核对当前绑定的[ID/索引/标识/版本/令牌]再赋值|必须为全部数据同时实例化视图
+SpriteAtlas/精灵图集/图集|把多个精灵打包到共享[纹理/贴图]中|同图集为何仍可能无法合批|还要看[材质/层级/遮罩/渲染顺序]等渲染状态|只要在同一图集就一定仅一次绘制
+导航栈/页面栈|按[后进先出/LIFO/先进后出]管理页面跳转历史|返回上一个页面时怎样操作|将当前页面[出栈/弹出/Pop]并恢复新的栈顶|返回时要取出最早入栈的页面
+LayoutGroup/布局组|自动排列[子节点/子物体/子元素/子对象]的布局|为什么应避免过深的嵌套|布局变化可能沿层级传播，增加[重建/重算/计算/开销]成本|只处理世界空间里的物理碰撞
+#图形与渲染
+顶点着色器/VertexShader|逐[顶点/vertex]处理位置和顶点属性|输出位置通常位于哪个空间供后续裁剪|输出齐次[裁剪/剪裁/clip]空间位置|它在每一个屏幕像素上固定执行一次
+片元着色器/FragmentShader|为光栅化产生的[片元/片段/fragment]计算输出|同一像素为何可能运行多次着色|多层物体[重叠/覆盖/叠加/overdraw]时可能生成多个片元|它只能修改 CPU 上的网格顶点
+Draw Call/绘制调用|向图形接口提交一条[绘制/渲染]命令|大量小批次主要增加哪一侧的提交压力|通常增加 [CPU/处理器] 端准备和提交命令的成本|其次数必定等于屏幕像素数
+GPU Instancing/GPU实例化|批量绘制共享网格和材质的多个[实例/对象]|怎样让各实例颜色不同而保持实例化|在着色器中声明并传入[实例属性/实例化属性/每实例/实例数据/instanced]颜色|完全不需要着色器支持
+SRP Batcher|减少兼容绘制间 [CPU/处理器] 端的状态设置成本|它一定会减少绘制调用次数吗|[不一定/不会保证/不保证/未必]，主要优化数据绑定和提交开销|会把所有网格自动合并成一个网格
+URP/通用渲染管线|提供覆盖多平台的[可编程/SRP/通用]渲染管线方案|如何在通用渲染器里插入自定义渲染步骤|可通过 [RendererFeature/渲染器功能/渲染器特性] 注入自定义 Pass|仅能用于离线电影渲染
+深度测试/ZTest|将片元深度与[深度缓冲/已有深度/深度值]比较决定是否通过|使用哪个 ShaderLab 指令控制是否写入深度|由 [ZWrite] 单独控制深度写入|关闭深度写入就一定关闭深度比较
+透明混合/Blending|按因子混合源颜色与[目标颜色/背景颜色/已有颜色]|常规半透明物体通常按什么顺序绘制|一般按[从远到近/由远到近/后向前/远到近/从后往前]绘制以得到符合预期的叠加效果|常规透明混合与绘制顺序无关
+MipMap/多级渐远纹理|为纹理预生成多级较低[分辨率/尺寸]的版本|远处采样这些层级有什么好处|可减少高频细节造成的[闪烁/走样/锯齿/混叠]|额外层级完全不占用存储
+LOD/细节层次|按屏幕占比等条件切换模型[细节/精度/复杂度]|远处使用低细节网格可减少什么工作量|可以降低[顶点/三角形/几何/面数]处理量|它只会降低音频采样率
+遮挡剔除/OcclusionCulling|跳过被其他几何体[遮住/遮挡/挡住]的不可见物体|和视锥剔除相比还能排除哪些对象|可以剔除仍在[视锥内/视野内/视锥体内/镜头内]却被墙体挡住的对象|只要物体位于相机视锥内就永不剔除
+#资源管理
+Prefab/预制体|保存可反复实例化的游戏对象[模板/原型/配置]|实例修改怎样写回预制体资源|在编辑器中对相应覆盖执行 [Apply/应用] 操作|修改任意场景实例都会立即改动源资源
+Prefab Variant/预制体变体|在继承基础预制体的同时保存差异[覆盖/重写/覆写]|基础属性被修改时哪些值会跟随变化|通常是变体中[未覆盖/没有覆盖/未覆写/没改过/未重写]的属性|创建后永久断开与基础预制体的关系
+ScriptableObject|用可独立保存的资源对象承载[共享数据/共享配置/数据/配置]|能否直接当作发布版的永久存档机制|[不能/不可以/不适合]依靠修改资源对象持久化，需要另外写入存档|必须挂载到场景对象上才能存在
+Resources.Load|从 Resources 目录按相对[路径/名称]同步取资源|资源路径是否要带文件扩展名|路径要[省略/不带/去掉/不含/不需要/不加]扩展名|参数必须是磁盘绝对路径
+AssetBundle/AB包|把平台相关资源打成可独立加载的[包/文件]|使用底层 API 跨包引用前需要处理什么|需要先确保相关[依赖/依存]包已加载|同一个构建包保证兼容所有目标平台
+AssetBundle.Unload(false)/Unload(false)|卸载包数据但[保留/不销毁/不卸载]已经加载的对象|重新加载包并再次加载同一资源有什么风险|可能出现[重复/多份/两份/副本]资源实例并增加内存|会立即销毁所有已实例化对象
+Addressables/可寻址资源系统|通过逻辑[地址/键/key]异步定位资源并管理依赖|LoadAssetAsync 成功后不再使用时应做什么|对相应操作句柄调用 [Release/释放] 以平衡加载|永远不需要调用者管理释放
+引用计数/ReferenceCounting|记录资源被持有的[数量/次数/计数]以决定释放时机|计数归零是否等于物理内存立即下降|[不一定/不等于/未必/不保证]，底层包和其他依赖可能仍驻留|任意一次释放都应马上销毁所有依赖
+StreamingAssets|随包携带需按[原样/原始/原文件/不变]分发的文件|Android 包内文件常用什么接口读取|可用 [UnityWebRequest] 读取包内 URL|所有平台都可以直接用 File.WriteAllText 写入该目录
+Application.persistentDataPath/persistentDataPath|获取应用可持久化[数据/文件/存档]的目录路径|写入不同平台路径时应如何拼接文件名|用 [Path.Combine/路径拼接] 处理目录和文件名|它指向项目中的 Assets 目录
+SceneManager.LoadSceneAsync/LoadSceneAsync|在后台[异步]加载场景|禁止自动激活时加载进度通常停在哪里|allowSceneActivation 为 false 时通常停在 [0.9/90%]，等待激活|调用后当前方法一定阻塞到新场景激活
+#性能优化
+Profiler/性能分析器|采集各模块[耗时/性能/时间]和内存指标|为什么应在目标设备复测|编辑器额外开销和[硬件/设备/平台/环境]差异会影响结果|编辑器数据一定与目标设备完全相同
+GC.Alloc|定位运行时[托管分配/托管内存/堆分配]的来源|该指标是否就是一次垃圾回收耗时|[不是/不等于/否]，它反映分配，回收需单独分析|出现一个采样就等于发生一次完整回收
+增量 GC/IncrementalGC|把垃圾回收工作[分摊/拆分/分散]到多个时间片|开启后是否仍要控制每帧分配|[需要/仍要/是/要控制]，它没有消除分配和回收的总工作量|会彻底消除所有托管内存分配
+对象池/ObjectPool|通过[复用/重用]实例降低频繁创建销毁成本|归还子弹对象时怎样避免下一次携带旧数据|应[重置/清空/清理/还原]状态并解除旧回调|池子越大所占内存一定越少
+Burst/Burst编译器|把受支持的高性能 C# 编译为优化的[机器码/原生代码/本机代码]|为何不能直接在里面操作常规托管类|支持的是受限子集，不支持任意[托管对象/托管引用/托管类型/类对象]|支持直接调用任意托管反射 API
+Job System/作业系统|调度任务在[工作线程/多个线程/多核/并行]上运行|如何保证读取另一个作业的写入结果|调度时传入前一个作业的[依赖/JobHandle/句柄]|作业可以在任意线程直接操作所有 GameObject API
+NativeArray|提供可供作业访问的连续[非托管/原生/本机]内存数组|自行分配 Persistent 数组后如何清理|在所有使用它的作业结束后调用 [Dispose/释放]|释放工作一定由托管 GC 自动完成
+JobHandle.Complete/Complete|等待指定作业结束并取回数据[访问权/所有权/控制权]|为什么要尽量推迟到真正读取结果前再调用|过早调用可能[阻塞/等待/卡住]主线程并降低并行度|它只查询状态且绝不会等待
+StringBuilder|在可变缓冲区中[拼接/追加/构造]字符串|最后执行 ToString 仍可能产生什么|通常会[分配/生成/创建]新的字符串对象|只要使用它整个流程就一定零分配
+Frame Debugger/帧调试器|逐个检查一帧中的[绘制/渲染事件/渲染命令]|相邻绘制没有合批时可以先比较什么|检查[材质/纹理/着色器/Shader/渲染状态]等是否切换|它主要用于追踪网络包时延
+#游戏框架与架构
+ECS/实体组件系统|用实体标识、组件数据和[系统/System]逻辑组织游戏|同类组件成批处理对 CPU 有什么潜在好处|连续访问有利于[缓存/局部性/cache]命中|每个实体都必须继承 MonoBehaviour
+MVC|将模型、视图和[控制器/Controller]职责分开|纯业务状态适合由哪一层维护|由[模型/Model]维护状态并让视图负责展示|所有业务规则都必须写在视图里
+有限状态机/FSM|用有限个状态和[转换/转移/迁移/切换]条件描述行为|从奔跑切换到待机时如何处理旧状态的清理|在旧状态的[退出/Exit/离开]逻辑中清理，再进入新状态|不允许状态之间发生任何转换
+事件总线/EventBus|通过发布与[订阅/Subscribe]降低模块直接依赖|为什么匿名监听难以移除|退订时通常要保留原[委托/回调/引用/实例]以便匹配|所有订阅者都会在对象失活时自动移除
+策略模式/Strategy|封装一组可以相互[替换/切换/互换]的算法|多种伤害计算策略怎样做到调用方式一致|让策略实现统一[接口/抽象/契约]，调用方只依赖该约定|更换算法必须修改所有调用方
+工厂模式/Factory|集中封装对象[创建/构造/实例化]过程|怪物类型很多时怎样减少调用方的具体依赖|由工厂根据类型创建实例并返回公共[接口/基类/抽象]|要求每个调用点自行构造全部具体类
+命令模式/Command|把一次请求封装成可存储的[对象/命令]|怎样支持撤销一次移动|保存操作前的[状态/位置/快照]或足够的逆操作信息|命令对象绝对不能排队执行
+依赖注入/DI|从[外部/外界/容器]提供对象所需的协作者|如何让业务逻辑在测试中绕开真实网络|注入[替身/模拟/假实现/Mock/Fake/测试实现]代替真实网络实现|必须在每个类内部直接 new 所有依赖
+单例模式/Singleton|约束一种服务只保留[一个/唯一/单个]实例并提供访问点|大量全局访问对单元测试有什么影响|隐藏的[依赖/状态/耦合]会使隔离和替换更困难|它天然保证所有方法线程安全
+适配器模式/Adapter|把已有接口[转换/适配/包装]为调用方需要的接口|如何隔离第三方 SDK 的参数格式变化|在[适配器/适配层/包装层]内部转换参数，保持业务接口稳定|必须直接修改第三方库源码才能使用
+#动画系统
+Animator|通过控制器驱动角色[动画/动作]播放|脚本要传入布尔条件时调用什么方法|用 [SetBool] 设置对应的布尔参数|必须每帧重新创建控制器才会播放
+AnimationClip/动画片段|保存随时间变化的属性[曲线/关键帧]|如何在动画指定时刻通知脚本|可以添加[动画事件/AnimationEvent]并配置接收方法|每个片段必须包含整个角色状态机
+Blend Tree/混合树|根据连续参数[混合/融合]多个动画片段|行走和奔跑之间常选什么作为一维参数|常用移动[速度/速率/Speed]驱动混合权重|任一时刻只能有一个片段具有非零权重
+Root Motion/根运动|从动画提取角色根节点的[位移/移动/运动]与旋转|脚本接管根运动可在哪个回调处理|在 [OnAnimatorMove] 内处理根运动增量|它只负责改变材质颜色
+IK/逆向运动学|从末端目标反求[关节/骨骼]姿态|脚踩斜坡时常怎样确定脚部目标点|可向地面做[射线/射线检测/Raycast/地面检测]获取落点和法线|必须先手动指定每一节骨骼的最终角度
+Avatar Mask/化身遮罩|限制动画层影响的[身体部位/骨骼/身体部分]|怎样让持枪层尽量不影响腿部跑步|让该层遮罩只包含[上半身/上身/手臂]等需要覆盖的部位|只能控制相机可见层
+Animator.SetTrigger/SetTrigger|设置可被状态过渡消费的[触发器/Trigger]参数|尚未被消费的触发器如何手动取消|使用 [ResetTrigger] 清除对应参数|它等同于永久设置一个整数参数
+Animator.CrossFade/CrossFade|让当前状态在过渡期内[平滑/混合/渐变]切换到目标状态|希望用秒指定过渡时间时选什么接口|使用 [CrossFadeInFixedTime] 指定固定时长|过渡时长参数只能以毫秒为单位
+normalizedTime/归一化时间|用相对周期表示动画[播放进度/进度]|循环正向播放时数值 2.25 代表什么|已走过[两轮/两次/2轮/2次/2个]完整循环，当前周期进度为 [25%/四分之一/0.25]|循环播放时这个值永远小于 1
+Animator Override Controller/动画覆盖控制器|保留状态机结构并替换指定[片段/Clip/动作]|多个角色共享状态逻辑时能省去什么|无需为不同动作重复维护整套[状态机/状态图/过渡逻辑/控制器结构]|覆盖片段必须先删除所有状态过渡
+#游戏网络
+TCP|提供可靠有序的[字节流/字节序列]传输|为什么需要在应用层处理消息边界|字节流不保留消息边界，可用[长度前缀/长度字段/包长/分隔符/定长/长度头]拆帧|每次发送都对应接收端恰好一次读取
+UDP|以独立[数据报/报文/datagram]发送消息|需要保证重要消息到达时可在上层增加什么|可加序号、确认和超时[重传/重发]机制|协议本身保证可靠有序送达
+客户端预测/ClientPrediction|服务器确认前在本地提前模拟[输入/操作]的结果|权威状态返回后发现预测错误怎么办|先校正到权威状态，再[重放/重演/重新模拟/回放]未确认输入|预测后永远无需服务器确认
+快照插值/SnapshotInterpolation|在相邻快照间[插值/平滑/过渡]显示远端对象|为什么通常故意稍晚一点渲染|用少量[延迟/缓冲/等待]换取足够的前后快照，降低抖动|必须只使用未来尚未收到的数据
+延迟补偿/LagCompensation|按过去的时间点[回溯/回滚/还原]目标状态判定命中|为什么需要限制回溯窗口|过长窗口会损害[公平/体验/掩体]并增加历史状态存储成本|可以无限期接受客户端声称的任意过去时间
+状态同步/StateSynchronization|传输对象位置等权威[状态/属性/快照]|大量对象更新怎样降低带宽占用|使用[增量/差量/量化/兴趣管理/压缩]等方法减少每次发送的数据|只能传玩家输入而不能传位置
+帧同步/锁步同步/Lockstep|交换逻辑帧[输入/指令/操作]以推进相同模拟|不同机器的仿真为什么可能逐渐分叉|浮点、随机数或遍历顺序不一致会破坏[确定性/一致性/同步]，误差逐帧累积|各客户端可以任意使用不同随机种子而保证结果一致
+心跳/Heartbeat|通过周期性消息检查连接[存活/活性/在线/可用]|为什么不应一次没收到就立刻判定掉线|偶发[丢包/抖动/延迟]也会导致漏收，应结合超时阈值|一次丢失就能证明对端永久离线
+序列号/SequenceNumber|标记包的[顺序/先后/次序]以辅助去重|有限位宽编号回绕后如何比较新旧|在有限[窗口/模运算/模空间/环形]内按环形距离判断，不能只比数值大小|带有序列号的包在网络中绝不会乱序
+兴趣管理/AOI|只向玩家同步与其[相关/附近/可见/关注]的对象|很多玩家分散在地图上时如何减少候选对象|可用[网格/空间划分/九宫格/四叉树/分区]缩小查询范围|每次都必须向所有玩家广播全地图对象
+#游戏数学
+点积/Vector3.Dot/Dot|用向量长度与夹角[余弦/cos]的乘积衡量方向关系|两个非零向量运算结果为零说明什么|两向量[垂直/正交/90度/直角]，因为夹角余弦为零|单位向量方向相反时结果为正一
+叉积/Vector3.Cross/Cross|求与两个不共线向量都[垂直/正交]的向量|交换两个输入向量后结果怎样变化|结果方向[相反/翻转/反向/取反]，大小不变|两向量平行时结果一定是单位向量
+向量归一化/Normalize/normalized|把长度足够大的非零向量变成[单位向量/长度为1/模长为1/长度为一]且保持方向|为什么对角移动输入常需要限制长度|防止两个轴同时满输入导致斜向[更快/超速/速度过大/加速]，模拟摇杆可用 ClampMagnitude|归一化后一定保留原始长度
+sqrMagnitude/模长平方|取得向量长度的[平方/二次方]|比较距离是否小于半径 r 时如何选阈值|与 [r*r/r²/r^2/半径平方/半径的平方] 比较，可以省去开方|它的值就是原始欧氏距离
+Vector3.Lerp/Lerp|在两点间按比例执行钳制的[线性插值/线性内插]|插值参数大于 1 时返回哪里|参数被限制到 1，返回[终点/目标点/第二个点/结束点]|插值系数为 2 时必定越过终点
+Vector3.MoveTowards/MoveTowards|按最大[距离/步长/位移]向目标点靠近|怎样按每秒固定速度换算每帧最大步长|将速度乘以 [deltaTime/帧间隔/每帧时间/时间差] 得到步长|正步长大于剩余距离时会越过目标
+Quaternion.Slerp/Slerp|在两个旋转之间进行[球面插值/球形插值/球面线性插值]|固定起点和终点时如何得到近似匀角速度|让归一化参数随时间[线性/匀速/均匀]增长|必须逐轴线性插值欧拉角
+Quaternion.LookRotation/LookRotation|按给定方向构造[朝向/旋转/四元数]|Unity 中默认让哪个局部轴指向 forward|让局部[正Z/Z轴/+Z/前向]轴对准非零前向量|默认让局部负 X 轴指向 forward
+Transform.TransformPoint/TransformPoint|把本地位置转换成[世界坐标/世界空间]位置|该变换是否受缩放影响|[受到/受影响/会/是的/包含缩放]，点变换包含缩放、旋转和平移|会忽略 Transform 的平移
+Transform.InverseTransformPoint/InverseTransformPoint|把世界位置转换到指定对象的[局部/本地/自身]坐标系|怎样判断目标位于自身前方，假设缩放为正|检查转换后的局部 [z>0/z为正/z大于0/z是正/z值大于0] 即可|它用于直接求两点间的欧氏距离
+#测试与开发工具
+Edit Mode 测试/EditMode|在[编辑模式/编辑器模式/非播放模式]下测试逻辑和编辑器功能|怎样让数值算法更易被独立测试|把纯计算与[场景/引擎/生命周期/MonoBehaviour]依赖分离|每个用例都必须启动完整玩家构建
+Play Mode 测试/PlayMode|在[运行模式/播放模式/运行时]验证场景交互|如何等待测试场景跨过一帧再断言|在可枚举的测试中使用 [yield return null/等待一帧] 再检查结果|完全不能访问运行中的场景对象
+UnityTest/UnityTestAttribute|声明可通过 [yield] 跨帧执行的 Unity 测试|此类协程式测试方法通常返回什么类型|通常返回 [IEnumerator] 以便测试框架推进迭代|方法必须始终返回一个普通 int
+Assert.AreEqual/AreEqual|断言实际结果与预期结果[相等/一致/相同]|浮点计算容易有舍入误差时怎么办|为比较设置合理[容差/误差/精度/delta]，避免脆弱测试|任意两个浮点数都会自动视为相等
+CustomEditor|为指定类型定制 [Inspector/检视面板/检查器] 界面|传统 IMGUI 自定义检查器重写什么方法|重写 [OnInspectorGUI] 绘制检查器|标注后会直接修改玩家端的游戏 HUD
+MenuItem|把静态编辑器方法注册为[菜单/menu]命令|如果方法使用了 UnityEditor，如何与玩家构建隔离|放进 [Editor/编辑器专用/编辑器程序集] 目录或限制程序集平台|可直接将普通非静态实例方法注册为菜单命令
+SerializedObject|通过统一包装访问目标的[序列化/serialized]属性|修改 SerializedProperty 后怎样提交变更|调用 [ApplyModifiedProperties] 写回修改|只要修改属性就永远不需要提交变更
+SerializeField|让符合条件的[私有/private/非公开]字段参与 Unity 序列化|它是否同时改变 C# 访问权限|[不会/不改变/否/没有]，字段仍保留原访问修饰符|给任何静态字段加上它就能自动保存
+IL2CPP|将托管程序集的 IL 转换为 [C++/CPP] 再做本机编译|为什么运行时动态生成代码可能不可用|采用 [AOT/提前编译/预编译/静态编译] 模式，不能依赖运行时 JIT 生成机器码|它要求在玩家运行时使用 JIT 编译所有方法
+link.xml|声明需要保留的类型或成员以避免代码[裁剪/剥离/裁切/移除]|哪类间接使用的代码最容易被静态分析遗漏|通过[反射/Reflection/字符串]动态查找且没有直接引用的代码可能被遗漏|它主要用于控制纹理压缩质量
+`;
+
+const sequences = [
+  ["Unity 生命周期","同一个初始激活且启用的脚本，按首次正常运行时的调用先后排列。",["Awake","OnEnable","Start","第一次 Update","第一次 LateUpdate"],"初始化、启用与首次启动发生在首次常规更新前，延迟更新在常规更新后。"],
+  ["C# 基础与进阶","按顺序排列一次 using 语句的正常执行过程。",["执行资源构造函数","进入 using 代码块","执行块内最后一条语句","自动调用 Dispose","执行 using 后的下一条语句"],"正常离开 using 块时会先释放资源，再继续外部流程。"],
+  ["Unity 物理系统","按数据依赖排列鼠标选中场景物体的步骤。",["读取鼠标屏幕坐标","用相机把该坐标转为射线","用该射线执行 Physics.Raycast","从命中结果中读取碰撞体"],"屏幕坐标确定射线，射线查询成功后才能使用命中信息。"],
+  ["UI 框架","复用列表行并异步设置头像，按依赖排列。",["为新数据生成绑定版本号","携带该版本号发起请求","收到本次请求结果","确认返回版本仍匹配","把通过校验的图片设到头像上"],"提交结果前检查版本，可防止旧请求覆盖已复用的行。"],
+  ["图形与渲染","在没有几何、细分着色器的常规三角形管线中，按数据流排列。",["顶点着色","裁剪","光栅化","片元着色","将输出与目标颜色混合"],"先处理几何，再生成片元，混合需要片元输出。"],
+  ["资源管理","按依赖关系排列一次 Addressables 预制体加载和手动实例化流程。",["调用 LoadAssetAsync 获取句柄","确认加载成功并读取 Result","用该资源调用 Object.Instantiate","销毁所有手动创建的实例并等待销毁生效","不再使用资源后释放加载句柄"],"手动实例化不会为源资源自动增加 Addressables 引用，句柄应覆盖使用期。"],
+  ["性能优化","用一个作业写入新分配的 NativeArray，按安全访问顺序排列。",["分配数组","把数组传给作业并调度","对本次作业句柄调用 Complete","在主线程读取计算结果","释放该数组"],"读取前先完成写入作业，最后一次访问后再释放。"],
+  ["游戏网络","按时间排列单次输入的客户端预测与服务器校正流程。",["采集并编号输入","本地预测并发送该输入","服务器处理该输入并返回权威快照","客户端按快照恢复权威状态","重放快照尚未确认的后续输入"],"从已确认的基线重放，避免同一个输入被重复应用。"],
+  ["测试与开发工具","按依赖顺序排列 IL2CPP 玩家构建中的主要编译步骤。",["把 C# 编译成托管程序集","对生成的程序集执行托管代码裁剪","把保留的 IL 转换为 C++","用平台编译器生成目标代码","链接成原生二进制文件"],"先生成并裁剪托管程序集，再转换、编译并链接。"]
+];
+
+const types = ["单选题","多选题","判断题","排序题","填空题","简答题"];
+const plain = text => text.replace(/\[([^\]]+)\]/g, (_,words) => words.split("/")[0]);
+const normalized = text => text.toLowerCase().replace(/\s+/g,"");
+const keywords = text => [...text.matchAll(/\[([^\]]+)\]/g)].map(m => m[1].split("/"));
+
+function makeBank() {
+  const bank = [];
+  const sections = topics.trim().slice(1).split("\n#");
+  sections.forEach((section,sectionIndex) => {
+    const [module,...rows] = section.split("\n");
+    const concepts = rows.map(row => {
+      const [term,use,ask,detail,myth] = row.split("|");
+      const [name,...aliases] = term.split("/");
+      return {name,aliases,use,ask,detail,myth,goal:plain(use),fact:plain(detail)};
+    });
+    concepts.forEach(({name,aliases,use,ask,detail,myth,goal,fact},i) => {
+      const peers = [1,3,6].map(step => concepts[(i+step)%concepts.length]);
+      const explanation = name + "：" + goal + "。" + ask + "？" + fact + "。";
+      const pair = c => c.name + "：" + c.goal;
+      let variant = 0;
+      function add(type,title,answer,options=[],groups=[],note=explanation) {
+        // 固定原始选项顺序，便于查阅题库，练习时可再打乱。
+        const offset = type < 2 ? (variant + i + sectionIndex) % options.length : 0;
+        bank.push({id:name+"-"+variant++, module,topic:name,type,title,answer,groups,note,
+          options:options.slice(offset).concat(options.slice(0,offset))});
+      }
+      add(0,"要"+goal+"，应优先选用哪一项？",[name],[name,...peers.map(c=>c.name)]);
+      add(0,name+" 的主要用途是什么？",[goal],[goal,...peers.map(c=>c.goal)]);
+      const wrong = name + "：" + myth;
+      const group = [name,...peers.map(c=>c.name)].sort().join("、");
+      add(0,"关于 "+group+"，以下哪一项有误？",[wrong],[wrong,...peers.map(pair)]);
+      const correct = [name+"："+goal, pair(peers[0])];
+      add(1,"请选择两项正确的说法，涉及 "+name+" 和 "+peers[0].name+"。",
+        correct,[correct[0],wrong,peers[0].name+"："+peers[0].myth,correct[1]],[],
+        explanation+" "+peers[0].name+" 用于"+peers[0].goal+"。"+peers[0].ask+"？"+peers[0].fact+"。");
+      add(2,name+"："+goal+"。",["正确"],["正确","错误"]);
+      add(2,name+"："+myth+"。",["错误"],["正确","错误"]);
+      add(4,"填写对应的术语或 API 名称：____。功能是"+goal+"。",[name],[],[[name,...aliases]]);
+      add(5,"请简述 "+name+" 的主要用途。",[goal+"。"],[],keywords(use));
+      add(5,name+"："+ask+"？",[fact+"。"],[],keywords(detail));
+    });
+  });
+  sequences.forEach(([module,title,answer,note],i) => {
+    bank.push({id:"order-"+i,module,topic:"order-"+i,type:3,title,answer,options:answer,groups:[],note});
+  });
+  return bank;
+}
+
+function shuffle(items) {
+  const result = [...items];
+  for (let i=result.length-1; i>0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [result[i],result[j]] = [result[j],result[i]];
+  }
+  return result;
+}
+
+function draw(pool,limit,random) {
+  if (!random) return pool.slice(0,limit);
+  const seen = new Set(), first = [], rest = [];
+  for (const q of shuffle(pool)) {
+    (seen.has(q.topic) ? rest : first).push(q);
+    seen.add(q.topic);
+  }
+  return first.concat(rest).slice(0,limit);
+}
+
+function grade(q,value) {
+  if (q.type >= 4) {
+    const text = normalized(value);
+    return q.groups.every(group=>group.some(word=>
+      q.type === 4 ? text === normalized(word) : text.includes(normalized(word))));
+  }
+  if (q.type === 1) return value.length === q.answer.length && q.answer.every(a=>value.includes(a));
+  return q.answer.every((a,i)=>value[i]===a);
+}
+
+const bank = makeBank();
+const byId = new Map(bank.map(q=>[q.id,q]));
+const modules = [...new Set(bank.map(q=>q.module))];
+</script>
+<script>
+"use strict";
+const main = document.querySelector("main");
+const nav = document.querySelector("nav");
+const storageKey = "lwy-unity-quiz-v1";
+const warning = document.querySelector("#warning");
+let state = {wrong:[],stats:{},session:null};
+function storageWarning() { warning.textContent = "浏览器存储不可用，本次练习记录可能无法保留。"; }
+try {
+  document.documentElement.classList.toggle("dark",localStorage.getItem("lwyblog-dark")==="1");
+  const saved = localStorage.getItem(storageKey);
+  if (saved) state = JSON.parse(saved);
+} catch { storageWarning(); }
+function save() {
+  try { localStorage.setItem(storageKey,JSON.stringify(state)); } catch { storageWarning(); }
+}
+const escapeHTML = text => String(text).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+const percent = (n,total) => total ? Math.round(100*n/total)+"%" : "—";
+const arrow = '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>';
+const icons = [
+  '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4" fill="currentColor"/>',
+  '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="m7 12 3 3 7-7"/>',
+  '<path d="m2 7 4 4 7-7m0 10 7 7m0-7-7 7"/>',
+  '<path d="M6 3v18m-3-3 3 3 3-3m3-13h5m-5 6h7m-7 6h10"/>',
+  '<path d="M7 4H3v16h4M17 4h4v16h-4M8 16h8"/>',
+  '<path d="M4 4h16v13H9l-5 4zM8 9h8m-8 4h5"/>'
+];
+const config = {module:"",type:"",count:20,random:true,mix:true};
+let page = "home";
+function show(view,html) {
+  page = view;
+  nav.innerHTML = [["home","练习"],["library","题库"],["wrong","错题"],["stats","统计"]]
+    .filter(([id])=>id!=="wrong" || state.wrong.length)
+    .map(([id,label])=>`<button data-action="${id}" ${id===view?'aria-current="page"':""}>${label}</button>`).join("");
+  main.innerHTML = html;
+  main.focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+function filters(values) {
+  const select = (id,label,all,items) => `<label>${label}
+    <select name="${id}"><option value="">${all}</option>${items.map((item,i)=>{
+      const value = id==="type" ? String(i) : item;
+      return `<option value="${value}" ${values[id]===value?"selected":""}>${item}</option>`;
+    }).join("")}</select></label>`;
+  return `<div class="filters">${select("module","技术模块","全部模块",modules)}${select("type","题目类型","全部题型",types)}</div>`;
+}
+function filtered(list,values) {
+  return list.filter(q=>(!values.module || q.module===values.module) && (!values.type || String(q.type)===values.type));
+}
+function totals() {
+  let attempts=0,hits=0;
+  for (const s of Object.values(state.stats)) { attempts+=s.attempts; hits+=s.hits; }
+  return `<div class="stat"><div><b>${attempts}</b><small>累计作答</small></div>
+    <div><b>${percent(hits,attempts)}</b><small>正确率</small></div>
+    <div><b>${state.wrong.length}</b><small>待复习</small></div></div>`;
+}
+function home() {
+  const s = state.session;
+  show("home",`
+    <div class="hero"><h1>Unity 面试题库</h1>
+      <p><b>${bank.length.toLocaleString("en-US")}</b> 道题　·　<b>${modules.length}</b> 个模块　·　<b>6</b> 种题型</p>
+      ${document.querySelector("#island").innerHTML}
+    </div>
+    ${s ? `<div class="resume row"><div><strong>上次练习</strong>　${s.results.length} / ${s.ids.length} 题</div><button class="primary" data-action="resume">继续作答</button></div>`:""}
+    <div class="columns">
+      <section class="panel form">
+        <div class="row"><h2>练习设置</h2><small id="available"></small></div>
+        ${filters(config)}
+        <div><div class="legend">题目数量</div><div class="counts">${[20,50,100,200,"全部"].map(n=>
+          `<button data-action="count" data-n="${n}" aria-pressed="${n===config.count}" class="${n===config.count?"selected":""}">${n}</button>`).join("")}</div></div>
+        <div class="checks"><label><input type="checkbox" name="random" ${config.random?"checked":""}>随机抽题</label>
+          <label><input type="checkbox" name="mix" ${config.mix?"checked":""}>选项乱序</label></div>
+        <div><button data-action="start" class="primary">开始作答 ${arrow}</button>
+          <p class="note" id="hint" aria-live="polite"></p></div>
+      </section>
+      <aside class="stack">
+        <section class="panel">
+          <div class="row"><h3>练习记录</h3><button class="link" data-action="stats">查看统计 ›</button></div>
+          ${totals()}
+          ${state.wrong.length?`<button style="width:100%" data-action="wrong">回顾错题 · ${state.wrong.length}</button>`:
+            '<p class="note">答错的题目会自动加入错题本</p>'}
+        </section>
+        <section class="panel">
+          <div class="row"><h3>题型预览</h3><button class="link" data-action="library">全部题目 ›</button></div>
+          <div class="types">${types.map((t,i)=>`<button data-action="preview" data-n="${i}"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">${icons[i]}</svg>${t}</button>`).join("")}</div>
+        </section>
+      </aside>
+    </div>`);
+  updateCount();
+}
+function updateCount() {
+  const n = filtered(bank,config).length;
+  document.querySelector("#available").textContent = "可选 "+n+" 题";
+  document.querySelector('[data-action="start"]').disabled = !n;
+  document.querySelector("#hint").textContent = n ?
+    "本次共 "+Math.min(n,Number(config.count)||n)+" 题 · 提交后立即显示答案和解析" : "该模块暂无此题型，请更换筛选条件。";
+}
+function stats() {
+  show("stats",`<div class="center stack"><div class="row"><h2 class="section">个人统计</h2><button data-action="home">返回练习</button></div>
+    <section class="panel">${totals()}<p class="note">按提交次数统计，记录仅保存在当前浏览器。</p></section>
+    <section class="panel stack"><h3>模块正确率</h3>${modules.map(m=>{
+      const {hits,attempts}=state.stats[m]||{hits:0,attempts:0};
+      return `<div><div class="row"><strong>${m}</strong><small>${hits} / ${attempts}　${percent(hits,attempts)}</small></div>
+      <progress aria-label="${m}" value="${hits}" max="${attempts||1}"></progress></div>`;
+    }).join("")}</section></div>`);
+}
+function badge(q) { return `<span class="tag">${types[q.type]}</span><small>${q.module}</small>`; }
+function answerText(q) { return q.answer.join(q.type===3?" → ":"；"); }
+function explanation(q) {
+  return `<p><b>参考答案　</b>${escapeHTML(answerText(q))}</p><p><b>解析　</b>${escapeHTML(q.note)}</p>`;
+}
+let browse, matches;
+function library(wrong=false,type="") {
+  browse = {module:"",type,query:"",limit:20};
+  show(wrong?"wrong":"library",`<div class="center stack">
+    <div class="row"><h2 class="section">${wrong?"错题回顾":"全部题目"}</h2>
+    <button data-action="home">返回练习</button></div>
+    <div class="panel stack">${filters(browse)}
+    <input name="search" aria-label="搜索题目" type="search" placeholder="搜索题目、知识点或答案">
+    <div class="row"><small id="matches" aria-live="polite"></small>
+    <button data-action="practice" class="primary">${wrong?"只练错题":"练习筛选题目"}</button></div></div>
+    <div class="stack" id="list"></div></div>`);
+  renderList();
+}
+function renderList() {
+  const list = page==="wrong"?state.wrong.map(id=>byId.get(id)):bank;
+  matches = filtered(list,browse).filter(q=>normalized(q.title+q.note+answerText(q)).includes(normalized(browse.query)));
+  document.querySelector("#matches").textContent = "共 "+matches.length+" 题";
+  document.querySelector('[data-action="practice"]').disabled = !matches.length;
+  document.querySelector("#list").innerHTML = matches.length ? matches.slice(0,browse.limit).map(q=>
+    `<details class="panel"><summary>${badge(q)}<p>${escapeHTML(q.title)}</p></summary>
+      ${(q.type===3?[...q.options].reverse():q.options).map((opt,i)=>`<p>${String.fromCharCode(65+i)}. ${escapeHTML(opt)}</p>`).join("")}
+      <div class="explain">${explanation(q)}</div>
+      <button data-action="one" class="link" data-id="${q.id}">单独练习 ›</button></details>`).join("") +
+      (matches.length>browse.limit?'<button data-action="more">加载更多</button>':"") :
+      '<p class="panel">没有匹配的题目，请尝试其他筛选条件。</p>';
+}
+
+function start(pool,limit=pool.length) {
+  if (!pool.length) return;
+  if (state.session && !confirm("开始新练习会替换上次未交卷的进度，已提交的统计和错题会保留。继续吗？")) return;
+  const ids = draw(pool,limit,config.random).map(q=>q.id);
+  state.session = {ids,results:[],mix:config.mix};
+  next();
+}
+function next() {
+  const s = state.session;
+  if (s.results.length===s.ids.length) return finish();
+  const q = byId.get(s.ids[s.results.length]);
+  const order = q.type===3;
+  const options = order || (s.mix && q.type<2) ? shuffle(q.options) : q.options;
+  if (order && grade(q,options)) options.reverse();
+  s.current = {id:q.id,options,value:order?options:q.type>=4?"":[]};
+  save();
+  question();
+}
+function choices(q,current) {
+  const {value,options,submitted} = current;
+  if (q.type>=4) {
+    const field = q.type===4 ? `<input type="text" value="${escapeHTML(value)}" placeholder="输入术语或 API 名称"` :
+      `<textarea rows="5" placeholder="用自己的话回答"`;
+    return `${field} name="answer" aria-label="你的答案" autocomplete="off" ${submitted?"disabled":""}>${q.type===5?escapeHTML(value)+"</textarea>":""}
+      <small>${q.type===4?"忽略大小写与空格。":"简答题按关键词自动估分，近义表达可能误判，请对照参考答案复核。"}</small>`;
+  }
+  if (q.type===3) {
+    return '<small>使用上下箭头调整顺序，从上到下排列。</small>'+value.map((opt,i)=>`
+      <div class="option"><b class="key">${i+1}</b><div class="row sort"><span>${escapeHTML(opt)}</span>
+      ${submitted?"":`<button data-action="up" aria-label="上移第 ${i+1} 项" data-n="${i}" ${i===0?"disabled":""}>↑</button>
+      <button data-action="down" aria-label="下移第 ${i+1} 项" data-n="${i}" ${i===value.length-1?"disabled":""}>↓</button>`}</div></div>`).join("");
+  }
+  return options.map((opt,i)=>{
+    const checked = value.includes(opt);
+    const status = submitted ? (q.answer.includes(opt)?"good":checked?"bad":"") : checked?"selected":"";
+    return `<button data-action="choose" data-n="${i}" aria-pressed="${checked}" class="option ${status}" ${submitted?"disabled":""}>
+      <span class="key">${String.fromCharCode(65+i)}</span>${escapeHTML(opt)}${checked?" ✓":""}</button>`;
+  }).join("");
+}
+function ready(q,value) { return q.type>=4 ? !!value.trim() : value.length>0; }
+function question() {
+  const s = state.session, c = s.current, q = byId.get(c.id);
+  const at = s.results.length + (c.submitted?0:1);
+  const feedback = c.submitted ? `<div role="status" class="${c.ok?"good":"bad"}">
+    <h3>${q.type===5?"关键词估分 · ":""}${c.ok?"回答正确":"回答错误"}</h3>${explanation(q)}
+    ${q.type===5?`<button class="link" data-action="correct">自行改判为${c.ok?"错误":"正确"}</button>`:""}</div>`:"";
+  show("quiz",`<div class="center stack quiz">
+    <div class="row"><button class="link" data-action="home">‹ 暂存并返回</button><b>第 ${at} / ${s.ids.length} 题</b>
+    <button class="link" data-action="finish">交卷评分</button></div>
+    <progress aria-label="已提交" max="${s.ids.length}" value="${s.results.length}"></progress>
+    <section class="panel">${badge(q)}<h2 class="question">${escapeHTML(q.title)}</h2>
+    <div class="choices">${choices(q,c)}</div></section>${feedback}
+    <div class="actions">${c.submitted?
+      `<button class="primary" data-action="next">${at===s.ids.length?"查看成绩":"下一题"} ${arrow}</button>`:
+      `<button data-action="skip">不会，查看答案</button>
+       <button class="primary" data-action="submit" ${ready(q,c.value)?"":"disabled"}>提交答案</button>`}
+    </div></div>`);
+  if (c.submitted) document.querySelector('[role="status"].good,[role="status"].bad').scrollIntoView({block:"nearest"});
+}
+function record(action) {
+  const s=state.session, c=s.current, q=byId.get(c.id);
+  const stats=state.stats[q.module] ||= {attempts:0,hits:0};
+  if (action==="correct") {
+    stats.hits-=Number(c.ok);
+    s.results.pop();
+    c.ok=!c.ok;
+  } else {
+    if (c.submitted || (action==="submit" && !ready(q,c.value))) return;
+    stats.attempts++;
+    c.ok=action==="submit" && grade(q,c.value);
+    c.submitted=true;
+  }
+  stats.hits+=Number(c.ok);
+  s.results.push(c.ok);
+  state.wrong=state.wrong.filter(id=>id!==q.id);
+  if (!c.ok) state.wrong.unshift(q.id);
+  save();
+  question();
+}
+let missed=[];
+function finish() {
+  const {ids,results}=state.session;
+  const remaining=ids.length-results.length;
+  if (remaining && !confirm("还有 "+remaining+" 题未提交，交卷时按 0 分计算，未提交题不计入错题本。确定交卷吗？")) return;
+  const hits=results.filter(Boolean).length;
+  missed=ids.filter((_,i)=>results[i]===false).map(id=>byId.get(id));
+  state.session=null;
+  save();
+  show("result",`<div class="center stack">
+    <section class="panel stack"><h2 class="section">本次成绩</h2>
+      <div class="stat"><div><b>${Math.round(hits*100/ids.length)} 分</b><small>满分 100</small></div>
+      <div><b>${hits}</b><small>正确</small></div><div><b>${missed.length}</b><small>错误</small></div>
+      <div><b>${remaining}</b><small>未提交</small></div></div>
+      <div class="actions"><button data-action="home">返回练习</button>
+      ${missed.length?'<button data-action="retry" class="primary">重练本轮错题</button>':'<button data-action="stats" class="primary">查看统计</button>'}</div>
+    </section>${missed.map(q=>`<details class="panel"><summary>${badge(q)}<p>${escapeHTML(q.title)}</p></summary>${explanation(q)}</details>`).join("")}</div>`);
+}
+main.addEventListener("change",({target})=>{
+  if (page==="home") {
+    config[target.name]=target.type==="checkbox"?target.checked:target.value;
+    updateCount();
+  } else if (target.matches("select")) {
+    browse[target.name]=target.value;
+    browse.limit=20;
+    renderList();
+  }
+});
+main.addEventListener("input",({target})=>{
+  if (target.name==="answer") {
+    state.session.current.value=target.value;
+    document.querySelector('[data-action="submit"]').disabled=!target.value.trim();
+    save();
+  } else if (target.name==="search") {
+    browse.query=target.value;
+    browse.limit=20;
+    renderList();
+  }
+});
+document.addEventListener("click",event=>{
+  const btn=event.target.closest("button[data-action]");
+  if (!btn || btn.disabled) return;
+  const {action,n,id}=btn.dataset;
+  const index=Number(n);
+  switch(action) {
+    case "home": return home();
+    case "library": return library();
+    case "wrong": return library(true);
+    case "preview": return library(false,n);
+    case "stats": return stats();
+    case "count":
+      config.count=index||n;
+      for (const b of document.querySelectorAll(".counts button")) {
+        b.classList.toggle("selected",b===btn);
+        b.setAttribute("aria-pressed",String(b===btn));
+      }
+      return updateCount();
+    case "start": return start(filtered(bank,config),Number(config.count)||bank.length);
+    case "practice": return start(matches);
+    case "one": return start([byId.get(id)]);
+    case "more": browse.limit+=20; return renderList();
+    case "retry": return start(missed);
+    case "resume": return question();
+    case "choose":
+    case "up":
+    case "down": {
+      const c=state.session.current, q=byId.get(c.id);
+      if (action==="choose") {
+        const opt=c.options[index];
+        if (q.type!==1) c.value=[opt];
+        else if (c.value.includes(opt)) c.value=c.value.filter(a=>a!==opt);
+        else c.value.push(opt);
+      } else {
+        const to=index+(action==="up"?-1:1);
+        [c.value[index],c.value[to]]=[c.value[to],c.value[index]];
+      }
+      save();
+      document.querySelector(".choices").innerHTML=choices(q,c);
+      document.querySelector('[data-action="submit"]').disabled=!ready(q,c.value);
+      return;
+    }
+    case "submit":
+    case "skip":
+    case "correct": return record(action);
+    case "next": return next();
+    case "finish": return finish();
+  }
+});
+if (location.protocol==="file:") document.querySelector(".brand").href="https://www.lwyzyc.com/";
+home();
+</script>
+</body>
+</html>
