@@ -232,7 +232,7 @@ details p { padding:4px 0; color:var(--text) }
 summary p { color:var(--ink); padding:9px 0 0 }
 #warning { color:var(--red); text-align:center; background:var(--pink); font-size:14px }
 .app-entry {
-  display:flex; align-items:center; gap:8px; padding:4px 14px 4px 7px; margin:14px auto -6px;
+  display:flex; align-items:center; gap:8px; padding:4px 14px 4px 7px; margin:24px auto 0;
   background:var(--surface); border-color:var(--edge); box-shadow:0 2px var(--line); font-size:14px
 }
 .app-entry img { border-radius:9px }
@@ -318,9 +318,8 @@ html:has(dialog[open]) { overflow:hidden }
   .form .primary { min-height:48px }
 }
 @media(max-width:540px) {
-  .app-entry { margin:12px 0 -6px; gap:6px; font-size:13px; padding-right:8px }
+  .app-entry { margin-top:20px; gap:6px; font-size:13px; padding-right:8px }
   .app-entry small { padding-left:6px }
-  .hero:has(.app-entry) .island { max-height:69%; bottom:30px; width:35% }
   .hero { text-align:left; padding:25px 0 39px 6px }
   h1 { margin:0; font-size:clamp(25px,7.2vw,31px) }
   .hero p { gap:7px; justify-content:flex-start; font-size:12px }
@@ -811,7 +810,6 @@ function home() {
   show("home",`
     <div class="hero"><h1>Unity 面试题库</h1>
       <p><span><b>${bank.length.toLocaleString("en-US")}</b> 道题</span><i></i><span><b>${modules.length}</b> 个模块</span><i></i><span><b>${types.length}</b> 种题型</span></p>
-      ${location.protocol==="file:"?"":'<button class="app-entry" id="app-open"><img width="28" height="28" alt="">安装与图标<small></small>'+icon('<path d="m9 6 6 6-6 6"/>',15)+'</button>'}
       ${document.querySelector("#landscape").innerHTML}
     </div>
     ${s ? `<div class="resume row">
@@ -841,7 +839,8 @@ function home() {
           <div class="types">${types.map((t,i)=>`<button data-action="preview" data-n="${i}">${icon(icons[i],23)}${t}</button>`).join("")}</div>
         </section>
       </aside>
-    </div>`);
+    </div>
+    ${location.protocol==="file:"?"":'<button class="app-entry" id="app-open"><img width="28" height="28" alt="">安装与图标<small></small>'+icon('<path d="m9 6 6 6-6 6"/>',15)+'</button>'}`);
   updateCount();
   const entry=document.querySelector("#app-open");
   if (entry) {
