@@ -81,3 +81,9 @@ code { font: inherit; padding: 0 20px; }
   .numbers { padding: 0 8px; }
   code { padding: 0 10px; }
 }
+.missing { margin-top: 28px; border-left: 3px solid #198b6a; padding-left: 15px; }
+.preview { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; min-height: 0; min-width: 0; padding: 18px; }
+.preview button { color: #126753; text-decoration: underline; }
+.image { background: repeating-conic-gradient(#edf1ef 0 25%, white 0 50%) 0 0 / 22px 22px; }
+.image img { max-width: 100%; max-height: 100%; object-fit: contain; }
+section { grid-template-columns: minmax(0,1fr); }
