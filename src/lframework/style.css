@@ -1,0 +1,83 @@
+* { box-sizing: border-box; }
+body { margin: 0; color: #162e2b; font: 14px "Microsoft YaHei", "PingFang SC", sans-serif; }
+button, input { font: inherit; color: inherit; }
+button, summary { cursor: pointer; }
+button { background: none; border: none; }
+a { color: #47605b; text-decoration: none; }
+a:hover { color: #087960; }
+header, .brand, .eyebrow, .path { display: flex; align-items: center; }
+header { gap: 22px; padding: 0 5%; height: 82px; }
+header > :last-child { margin-left: auto; }
+.brand { font: 700 21px "Segoe UI", sans-serif; letter-spacing: -.7px; gap: 9px; }
+.brand svg { width: 29px; }
+.gate { min-height: 100vh; min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; background: #f5f7f3; }
+.panel { width: min(890px, 90%); margin: 24px auto; align-self: center; display: grid; grid-template-columns: 45% 55%; overflow: hidden; background: white; border: 1px solid #d6dfd7; border-radius: 20px; box-shadow: 0 18px 54px #2646330b; }
+.drawing { position: relative; color: #185845; display: grid; place-items: center; background: radial-gradient(#accdbc 0.8px, transparent 1px) center / 15px 15px, #deefe3; }
+.drawing svg { width: 90%; }
+.drawing span { position: absolute; color: #447860; font: 12px Consolas, monospace; letter-spacing: 1px; }
+.drawing span:first-child { left: 26px; top: 25px; }
+.drawing span:last-child { right: 26px; bottom: 25px; }
+form { padding: 74px 13% 42px; }
+.eyebrow { color: #14735c; font-weight: bold; gap: 7px; font-size: 13px; }
+h1 { font-size: 35px; letter-spacing: 1px; margin: 14px 0 9px; }
+p, footer, small, .caption { color: #60726d; }
+p { margin: 0; line-height: 1.8; }
+label { display: block; font-weight: 600; margin: 36px 0 10px; }
+input { width: 100%; border: 1px solid #cbd7d2; border-radius: 8px; padding: 0 14px; height: 48px; background: white; }
+input:focus { outline: 3px solid #1583631c; border-color: #148466; }
+.submit { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 48px; border-radius: 8px; background: #106b54; color: white; padding: 0 18px; font-weight: 600; margin-top: 18px; font-size: 15px; }
+.submit span { font-size: 22px; }
+.submit:hover { background: #0d5443; }
+.submit:disabled { opacity: .7; cursor: wait; }
+.status { min-height: 22px; color: #a63221; margin-top: 10px; font-size: 13px; }
+footer { text-align: center; padding: 30px 12px; font-size: 12px; }
+.viewer { height: 100vh; height: 100dvh; display: grid; grid-template-rows: 62px minmax(0,1fr); }
+.viewer header { padding: 0 22px; height: auto; border-bottom: 1px solid #dbe4de; }
+.viewer header button, .path button { color: #125f4a; border: 1px solid #cbdbd4; border-radius: 6px; padding: 6px 10px; font-size: 13px; }
+.workspace { display: grid; grid-template-columns: clamp(270px, 26vw, 410px) minmax(0,1fr); min-height: 0; }
+aside { background: #f6f9f6; border-right: 1px solid #dbe4de; display: flex; flex-direction: column; min-height: 0; }
+.search { padding: 15px; }
+.search input { height: 38px; }
+.caption { padding: 3px 19px 12px; font-size: 12px; }
+nav { overflow: auto; padding: 0 12px 20px; font: 14px/30px "Segoe UI", "Microsoft YaHei", sans-serif; }
+details { margin-left: 14px; border-left: 1px solid #d9e5de; }
+nav > details { margin-left: 0; border: none; }
+nav button, summary { display: block; text-align: left; padding: 0 7px; white-space: nowrap; width: max-content; min-width: 100%; border-radius: 5px; }
+summary { font-weight: 600; }
+summary::before { content: "▸"; color: #397966; display: inline-block; width: 18px; }
+details[open] > summary::before { content: "▾"; }
+nav button { padding-left: 24px; }
+nav button:hover, summary:hover, .viewer header button:hover { background: #e6eee9; }
+nav button[aria-current] { background: #d1ebdf; color: #095a46; }
+section { display: grid; min-height: 0; grid-template-rows: 54px minmax(0,1fr); }
+.path { padding: 0 20px; gap: 15px; min-width: 0; border-bottom: 1px solid #e2e8e4; }
+.path b { overflow-x: auto; white-space: nowrap; font: 14px/28px Consolas, monospace; }
+.path small { margin-left: auto; white-space: nowrap; }
+.path button { display: none; flex: none; }
+pre { display: flex; margin: 0; min-width: 0; overflow: auto; padding: 16px 0; tab-size: 4; font: 14px/23px Consolas, "Microsoft YaHei", monospace; color: #24292e; }
+.numbers { position: sticky; left: 0; text-align: right; color: #82938d; background: white; padding: 0 16px; user-select: none; border-right: 1px solid #eef2ef; height: max-content; }
+code { font: inherit; padding: 0 20px; }
+@media (max-width: 740px) {
+  header { height: 65px; gap: 8px; }
+  .panel { grid-template-columns: 1fr; max-width: 440px; margin: 12px auto; }
+  .drawing { height: clamp(118px, 23vh, 185px); }
+  .drawing svg { height: 100%; position: absolute; }
+  .drawing span { font-size: 9px; }
+  .drawing span:first-child { left: 14px; top: 15px; }
+  .drawing span:last-child { right: 14px; bottom: 15px; }
+  form { padding: 28px 7% 4px; }
+  label { margin-top: 22px; }
+  h1 { font-size: 28px; margin-top: 9px; }
+  footer { padding: 18px 8px; }
+  .viewer header { padding: 0 12px; }
+  .viewer header small { display: none; }
+  .workspace { position: relative; grid-template-columns: minmax(0,1fr); }
+  aside { display: none; }
+  .browsing aside { position: absolute; inset: 54px 0 0; display: flex; z-index: 1; }
+  .path { padding: 0 10px; gap: 9px; }
+  .path button { display: block; }
+  .path b { direction: rtl; text-align: left; }
+  pre { font-size: 13px; }
+  .numbers { padding: 0 8px; }
+  code { padding: 0 10px; }
+}

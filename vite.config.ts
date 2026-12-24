@@ -9,6 +9,7 @@ export default defineConfig({
   },
   build: {
     rollupOptions: {
+      input: { blog: "index.html", lframework: "lframework/index.html" },
       output: {
         manualChunks(id) {
           const normalized = id.replace(/\\/g, "/");
